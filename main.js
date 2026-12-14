@@ -347,6 +347,8 @@ class CompatibilityCalculator {
     init() {
         document.getElementById('compatMic1').addEventListener('click', () => this.toggleRecording(1));
         document.getElementById('compatMic2').addEventListener('click', () => this.toggleRecording(2));
+        document.getElementById('compatFile1').addEventListener('change', event => this.loadAudioFile(1, event.target.files[0]));
+        document.getElementById('compatFile2').addEventListener('change', event => this.loadAudioFile(2, event.target.files[0]));
         ['compatSpeech1', 'compatSpeech2'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => this.updateVoiceRequirement());
         });
@@ -358,10 +360,49 @@ class CompatibilityCalculator {
         const submit = this.form.querySelector('.compat-submit');
         const personA = document.getElementById('compatSpeech1').value.trim() || this.recordings[1].blob;
         const personB = document.getElementById('compatSpeech2').value.trim() || this.recordings[2].blob;
-        submit.disabled = !(personA && personB);
+        const bothAudio = Boolean(this.recordings[1].blob && this.recordings[2].blob);
+        const bothText = Boolean(
+            document.getElementById('compatSpeech1').value.trim() &&
+            document.getElementById('compatSpeech2').value.trim()
+        );
+        submit.disabled = !(personA && personB && (bothAudio || bothText));
         submit.title = submit.disabled
-            ? 'Both people must provide a speech text or recording.'
+            ? 'Provide recordings for both people or transcripts for both.'
             : '';
+    }
+
+    async loadAudioFile(person, file) {
+        if (!file) return;
+        const name = document.getElementById(`compatFileName${person}`);
+        const audio = document.getElementById(`compatAudio${person}`);
+        const isAudio = file.type.startsWith('audio/') || /\.(opus|ogg|mp3|m4a|wav|aac|webm)$/i.test(file.name);
+        if (!isAudio) {
+            name.textContent = 'Choose an audio file.';
+            return;
+        }
+
+        name.textContent = 'Analyzing audio…';
+        try {
+            const features = await this.analyzeAudio(file);
+            const url = URL.createObjectURL(file);
+            if (audio.dataset.objectUrl) URL.revokeObjectURL(audio.dataset.objectUrl);
+            audio.dataset.objectUrl = url;
+            audio.src = url;
+            audio.hidden = false;
+            this.recordings[person] = {
+                duration: features.duration,
+                blob: file,
+                features
+            };
+            name.textContent = file.name;
+            this.updateVoiceRequirement();
+            this.drawVoiceCurves();
+        } catch (error) {
+            console.error('Uploaded audio analysis failed.', error);
+            name.textContent = 'Could not analyze this audio file.';
+            this.recordings[person] = { duration: 0, blob: null, features: null };
+            this.updateVoiceRequirement();
+        }
     }
 
     toggleRecording(person) {

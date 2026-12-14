@@ -852,6 +852,52 @@ input { font-family: inherit; font-size: inherit; }
     height: 44px;
 }
 
+.compat-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+}
+
+.compat-file:focus-visible + .compat-file-name {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+}
+
+.compat-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--accent-tertiary);
+    border-radius: var(--radius-md);
+    color: var(--accent-tertiary);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.compat-upload:hover {
+    color: var(--bg-primary);
+    background: var(--accent-tertiary);
+}
+
+.compat-file-name {
+    min-height: 0;
+    overflow-wrap: anywhere;
+    color: var(--fg-muted);
+    font-size: 0.75rem;
+}
+
 .compat-mic {
     display: flex;
     align-items: center;
