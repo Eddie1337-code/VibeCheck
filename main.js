@@ -336,7 +336,10 @@ class CompatibilityCalculator {
         this.form = document.getElementById('compatForm');
         if (!this.form) return;
         this.result = document.getElementById('compatResult');
-        this.recordings = { 1: { duration: 0, blob: null, features: null }, 2: { duration: 0, blob: null, features: null } };
+        this.recordings = {
+            1: { duration: 0, blob: null, features: null, transcript: '' },
+            2: { duration: 0, blob: null, features: null, transcript: '' }
+        };
         this.activeRecognition = null;
         this.activeMedia = null;
         this.activeStream = null;
@@ -349,25 +352,15 @@ class CompatibilityCalculator {
         document.getElementById('compatMic2').addEventListener('click', () => this.toggleRecording(2));
         document.getElementById('compatFile1').addEventListener('change', event => this.loadAudioFile(1, event.target.files[0]));
         document.getElementById('compatFile2').addEventListener('change', event => this.loadAudioFile(2, event.target.files[0]));
-        ['compatSpeech1', 'compatSpeech2'].forEach(id => {
-            document.getElementById(id).addEventListener('input', () => this.updateVoiceRequirement());
-        });
         this.form.addEventListener('submit', (e) => this.calculate(e));
         this.updateVoiceRequirement();
     }
 
     updateVoiceRequirement() {
         const submit = this.form.querySelector('.compat-submit');
-        const personA = document.getElementById('compatSpeech1').value.trim() || this.recordings[1].blob;
-        const personB = document.getElementById('compatSpeech2').value.trim() || this.recordings[2].blob;
-        const bothAudio = Boolean(this.recordings[1].blob && this.recordings[2].blob);
-        const bothText = Boolean(
-            document.getElementById('compatSpeech1').value.trim() &&
-            document.getElementById('compatSpeech2').value.trim()
-        );
-        submit.disabled = !(personA && personB && (bothAudio || bothText));
+        submit.disabled = !(this.recordings[1].blob && this.recordings[2].blob);
         submit.title = submit.disabled
-            ? 'Provide recordings for both people or transcripts for both.'
+            ? 'Provide an audio recording for both people.'
             : '';
     }
 
@@ -392,7 +385,8 @@ class CompatibilityCalculator {
             this.recordings[person] = {
                 duration: features.duration,
                 blob: file,
-                features
+                features,
+                transcript: ''
             };
             name.textContent = file.name;
             this.updateVoiceRequirement();
@@ -400,7 +394,7 @@ class CompatibilityCalculator {
         } catch (error) {
             console.error('Uploaded audio analysis failed.', error);
             name.textContent = 'Could not analyze this audio file.';
-            this.recordings[person] = { duration: 0, blob: null, features: null };
+            this.recordings[person] = { duration: 0, blob: null, features: null, transcript: '' };
             this.updateVoiceRequirement();
         }
     }
@@ -432,8 +426,7 @@ class CompatibilityCalculator {
             const started = performance.now();
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const recognition = SpeechRecognition ? new SpeechRecognition() : null;
-            const textarea = document.getElementById(`compatSpeech${person}`);
-            let finalText = textarea.value.trim();
+            let finalText = '';
 
             recorder.addEventListener('dataavailable', event => {
                 if (event.data.size) chunks.push(event.data);
@@ -450,7 +443,8 @@ class CompatibilityCalculator {
                 this.recordings[person] = {
                     duration,
                     blob,
-                    features: null
+                    features: null,
+                    transcript: ''
                 };
                 try {
                     this.recordings[person].features = await this.analyzeAudio(blob);
@@ -458,6 +452,7 @@ class CompatibilityCalculator {
                     console.error('Voice recording analysis failed.', error);
                     label.textContent = 'ANALYSIS FAILED';
                 }
+                this.recordings[person].transcript = finalText;
                 this.updateVoiceRequirement();
                 this.drawVoiceCurves();
                 mic.classList.remove('recording');
@@ -473,20 +468,16 @@ class CompatibilityCalculator {
                 recognition.lang = 'en-US';
                 recognition.continuous = true;
                 recognition.interimResults = true;
-                recognition.onresult = event => {
-                    let interim = '';
-                    let finals = finalText;
-                    for (let i = event.resultIndex; i < event.results.length; i++) {
-                        const transcript = event.results[i][0].transcript;
-                        if (event.results[i].isFinal) finals = `${finals} ${transcript}`.trim();
-                        else interim += transcript;
-                    }
-                    finalText = finals;
-                    textarea.value = `${finals}${interim ? ` ${interim}` : ''}`.trim();
-                    this.updateVoiceRequirement();
-                };
                 recognition.onerror = event => {
                     if (event.error !== 'aborted') this.activeRecognition = null;
+                };
+                recognition.onresult = event => {
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        if (event.results[i].isFinal) {
+                            finalText = `${finalText} ${event.results[i][0].transcript}`.trim();
+                        }
+                    }
+                    this.recordings[person].transcript = finalText;
                 };
                 recognition.onend = () => {
                     if (this.activeRecognition === recognition) this.activeRecognition = null;
@@ -509,7 +500,7 @@ class CompatibilityCalculator {
             label.textContent = 'STOP';
         } catch (error) {
             const mic = document.getElementById(`compatMic${person}`);
-            mic.querySelector('.compat-mic-label').textContent = 'ALLOW MICROPHONE';
+            mic.querySelector('.compat-mic-label').textContent = 'TRY RECORDING AGAIN';
             console.error('Microphone access failed.', error);
         }
     }
@@ -575,7 +566,7 @@ class CompatibilityCalculator {
     }
 
     speechProfile(person) {
-        const text = document.getElementById(`compatSpeech${person}`).value.trim();
+        const text = (this.recordings[person].transcript || '').trim();
         const words = text ? text.toLowerCase().match(/[a-zäöüß]+/gi) || [] : [];
         const unique = new Set(words);
         const duration = this.recordings[person].duration;
@@ -700,20 +691,11 @@ class CompatibilityCalculator {
         try {
             const speechA = this.speechProfile(1);
             const speechB = this.speechProfile(2);
-            const aProvided = speechA.wordCount > 0 || this.recordings[1].blob;
-            const bProvided = speechB.wordCount > 0 || this.recordings[2].blob;
-            if (!aProvided || !bProvided) {
-                throw new Error('Both people must speak or provide a recording.');
-            }
             const hasBothRecordings = Boolean(this.recordings[1].blob && this.recordings[2].blob);
             const hasBothTranscripts = Boolean(speechA.wordCount && speechB.wordCount);
-            if (!hasBothRecordings && !hasBothTranscripts) {
-                throw new Error('Use recordings for both people, or provide text for both.');
-            }
+            if (!hasBothRecordings) throw new Error('Record or upload audio for both people.');
             const hasAudioFeatures = Boolean(this.recordings[1].features && this.recordings[2].features);
-            if (!hasAudioFeatures && !hasBothTranscripts) {
-                throw new Error('Audio analysis is unavailable. Please record both voices again or enter both transcripts.');
-            }
+            if (!hasAudioFeatures) throw new Error('Both audio files must be analyzed before calculating the match.');
 
             const lexical = hasBothTranscripts
                 ? this.cosineSimilarity(speechA.text, speechB.text)
@@ -723,15 +705,11 @@ class CompatibilityCalculator {
             const vocabularyDifference = Math.abs(speechA.vocabulary - speechB.vocabulary);
             const vocabulary = Math.max(0, 1 - vocabularyDifference);
             const audio = this.speechAlignment(speechA, speechB);
-            const score = hasAudioFeatures && hasBothTranscripts
+            const score = hasBothTranscripts
                 ? Math.round((audio * 0.6 + lexical * 0.25 + pace * 0.1 + vocabulary * 0.05) * 100)
-                : hasAudioFeatures
-                    ? Math.round(audio * 100)
-                    : Math.round((lexical * 0.65 + pace * 0.20 + vocabulary * 0.15) * 100);
+                : Math.round(audio * 100);
 
-            const dimensions = hasAudioFeatures
-                ? [['Voice curve similarity', audio]]
-                : [];
+            const dimensions = [['Voice curve similarity', audio]];
             if (hasBothTranscripts) {
                 dimensions.push(['Text similarity', lexical], ['Speaking pace', pace], ['Vocabulary', vocabulary]);
             }

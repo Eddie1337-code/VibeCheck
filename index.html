@@ -320,10 +320,15 @@
                             <span class="compat-mic-icon">●</span>
                             <span class="compat-mic-label">RECORD VOICE</span>
                         </button>
-                        <label class="compat-upload" for="compatFile1">UPLOAD VOICE MESSAGE</label>
+                        <label class="compat-upload" for="compatFile1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 16V4m0 0L7 9m5-5 5 5"></path>
+                                <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"></path>
+                            </svg>
+                            <span>UPLOAD VOICE MESSAGE</span>
+                        </label>
                         <input class="compat-file" type="file" id="compatFile1" accept="audio/*,.opus,.ogg,.mp3,.m4a,.wav,.aac,.webm" aria-label="Upload Person A voice recording">
                         <span class="compat-file-name" id="compatFileName1" aria-live="polite"></span>
-                        <textarea id="compatSpeech1" class="compat-speech" rows="3" aria-label="Person A transcript"></textarea>
                         <audio id="compatAudio1" class="compat-audio" controls hidden></audio>
                         <select id="compatGender1" aria-label="Gender Person A">
                             <option value="not-selected">Gender (optional)</option>
@@ -340,10 +345,15 @@
                             <span class="compat-mic-icon">●</span>
                             <span class="compat-mic-label">RECORD VOICE</span>
                         </button>
-                        <label class="compat-upload" for="compatFile2">UPLOAD VOICE MESSAGE</label>
+                        <label class="compat-upload" for="compatFile2">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 16V4m0 0L7 9m5-5 5 5"></path>
+                                <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"></path>
+                            </svg>
+                            <span>UPLOAD VOICE MESSAGE</span>
+                        </label>
                         <input class="compat-file" type="file" id="compatFile2" accept="audio/*,.opus,.ogg,.mp3,.m4a,.wav,.aac,.webm" aria-label="Upload Person B voice recording">
                         <span class="compat-file-name" id="compatFileName2" aria-live="polite"></span>
-                        <textarea id="compatSpeech2" class="compat-speech" rows="3" aria-label="Person B transcript"></textarea>
                         <audio id="compatAudio2" class="compat-audio" controls hidden></audio>
                         <select id="compatGender2" aria-label="Gender Person B">
                             <option value="not-selected">Gender (optional)</option>
