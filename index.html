@@ -1,1394 +1,473 @@
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#191925" />
-    <meta
-      name="description"
-      content="Zwei Geburtstage. Eine gemeinsame Geschichte. Euer spielerisches Beziehungsorakel mit Zukunftskurven, Sternzeichen und kosmischen Denkanstößen."
-    />
-    <title>Two Lives, One Sky — Was steht zwischen euren Sternen?</title>
-    <style>:root {
-  color-scheme: dark;
-  --bg: #191925;
-  --panel: #22222f;
-  --panel2: #282836;
-  --ink: #f3ede6;
-  --muted: #b9b5c1;
-  --peach: #f1bc9b;
-  --sage: #b6cabb;
-  --border: #ffffff1c;
-  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  font-size: 16px;
-}
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 30px;
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.6;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button,
-input,
-select {
-  font: inherit;
-}
-button,
-a,
-input,
-select,
-summary {
-  -webkit-tap-highlight-color: transparent;
-}
-button {
-  cursor: pointer;
-}
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--peach);
-  outline-offset: 5px;
-}
-.shell {
-  max-width: 1280px;
-  width: calc(100% - 96px);
-  margin: auto;
-}
-.skip {
-  position: absolute;
-  left: 20px;
-  top: -100px;
-  background: var(--peach);
-  color: var(--bg);
-  padding: 12px;
-  z-index: 10;
-}
-.skip:focus {
-  top: 12px;
-}
-.navigation {
-  height: 108px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: Georgia, serif;
-  font-size: 27px;
-  white-space: nowrap;
-}
-.brand-symbol {
-  color: var(--peach);
-  font-family: serif;
-  font-size: 44px;
-}
-.brand-small {
-  font-family: "Avenir Next", sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  border-left: 1px solid #ffffff40;
-  padding-left: 10px;
-  max-width: 54px;
-  line-height: 1.5;
-  white-space: normal;
-}
-nav {
-  display: flex;
-  align-items: center;
-  gap: 36px;
-  font-size: 14px;
-}
-.nav-cta {
-  border: 1px solid #ffffff40;
-  padding: 11px 19px;
-  border-radius: 40px;
-}
-.hero {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  gap: 12px;
-  padding-top: 50px;
-  padding-bottom: 70px;
-}
-.eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.9px;
-  color: var(--peach);
-  line-height: 1.7;
-  margin: 0 0 20px;
-}
-h1,
-h2,
-h3,
-h4,
-p {
-  margin-top: 0;
-}
-h1,
-h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -2px;
-  line-height: 1.13;
-}
-h1 {
-  font-size: clamp(42px, 4.5vw, 66px);
-  margin-bottom: 26px;
-}
-em {
-  font-weight: 400;
-  color: var(--peach);
-}
-.hero-description {
-  font-size: 17px;
-  color: var(--muted);
-  max-width: 420px;
-  margin-bottom: 30px;
-  line-height: 1.8;
-}
-.button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  min-height: 52px;
-  padding: 14px 24px;
-  border-radius: 7px;
-  font-weight: 600;
-  font-size: 15px;
-  border: 1px solid transparent;
-  transition:
-    background 0.2s,
-    transform 0.2s;
-}
-.button:hover {
-  transform: translateY(-2px);
-}
-.primary {
-  background: var(--peach);
-  color: #28212b;
-}
-.primary:hover {
-  background: #f9cdae;
-}
-.secondary {
-  border-color: #ffffff40;
-  background: transparent;
-  color: var(--ink);
-}
-.micro {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 15px 0 0;
-}
-.sky-art {
-  position: relative;
-  min-width: 0;
-}
-.sky-art svg {
-  width: 100%;
-  display: block;
-  transform: rotate(-7deg);
-}
-.orbit-label {
-  position: absolute;
-  font-family: Georgia, serif;
-  font-style: italic;
-  color: #d5c9c1;
-  font-size: 15px;
-  transform: rotate(-7deg);
-}
-.label-one {
-  top: 20%;
-  right: 0;
-}
-.label-two {
-  bottom: 15%;
-  left: 9%;
-}
-.promise-strip {
-  border-block: 1px solid var(--border);
-  background: #ffffff02;
-}
-.promise-strip .shell {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 21px;
-  color: #d0c7c2;
-  font-size: 13px;
-}
-.experience,
-.chapters,
-.phase-section {
-  padding-top: 88px;
-}
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 30px;
-  margin-bottom: 32px;
-}
-.section-heading h2,
-h2 {
-  font-size: 42px;
-  margin-bottom: 0;
-}
-.section-heading .eyebrow {
-  margin-bottom: 12px;
-}
-.section-heading > p {
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 3px;
-}
-.workspace {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--panel);
-}
-.birth-form {
-  padding: 29px 26px;
-  background: #ffffff03;
-  border-right: 1px solid var(--border);
-  scroll-margin-top: 20px;
-}
-.form-title {
-  display: flex;
-  gap: 11px;
-  align-items: start;
-}
-.form-title > span {
-  color: var(--peach);
-  font-size: 26px;
-}
-.form-title h3 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: 23px;
-  line-height: 1.3;
-}
-.relationship {
-  border: 0;
-  margin: 0 0 26px;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.relationship legend {
-  font-size: 14px;
-  margin-bottom: 9px;
-}
-.relationship label {
-  flex: 1;
-  position: relative;
-  margin: 0;
-  cursor: pointer;
-}
-.relationship input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-}
-.relationship label span {
-  display: block;
-  text-align: center;
-  padding: 9px 5px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  white-space: nowrap;
-  font-size: 13px;
-}
-.relationship input:checked + span {
-  background: #f1bc9b16;
-  border-color: var(--peach);
-  color: var(--peach);
-}
-.relationship input:focus-visible + span {
-  outline: 3px solid var(--peach);
-  outline-offset: 3px;
-}
-label {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 6px;
-}
-label span {
-  color: var(--muted);
-}
-input:not([type="radio"]):not([type="range"]),
-select {
-  width: 100%;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid #ffffff26;
-  border-radius: 6px;
-  background: #19192588;
-  color: var(--ink);
-  min-height: 44px;
-  margin-bottom: 15px;
-}
-input::placeholder {
-  color: #aaa4b3;
-}
-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23f1bc9b' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 35px;
-}
-.person-input {
-  margin-bottom: 17px;
-}
-.person-label {
-  font-size: 10px;
-  letter-spacing: 1.3px;
-  color: var(--muted);
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-i.peach,
-i.sage {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.peach {
-  background: var(--peach);
-}
-.sage {
-  background: var(--sage);
-}
-.reveal {
-  width: 100%;
-  margin-top: 6px;
-}
-.form-note {
-  font-size: 12px;
-  line-height: 1.7;
-  text-align: center;
-  color: var(--muted);
-  margin: 16px 0 0;
-}
-.results {
-  padding: 30px 35px;
-  min-width: 0;
-}
-.result-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
-}
-.result-top .eyebrow {
-  font-size: 10px;
-  margin: 0;
-  letter-spacing: 1.4px;
-}
-.example-badge {
-  font-size: 11px;
-  border-radius: 30px;
-  padding: 5px 10px;
-  border: 1px solid #ffffff24;
-  color: var(--muted);
-}
-.reading-intro {
-  display: grid;
-  grid-template-columns: 1fr 100px;
-  gap: 20px;
-  align-items: center;
-}
-.zodiac-pair {
-  font-size: 13px;
-  color: var(--sage);
-  margin-bottom: 9px;
-}
-.reading-intro h3 {
-  font-family: Georgia, serif;
-  font-size: 31px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.7px;
-  margin-bottom: 14px;
-}
-.reading-intro p:not(.zodiac-pair) {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.75;
-  margin-bottom: 20px;
-}
-.resonance {
-  border: 1px solid #f1bc9b50;
-  border-radius: 50%;
-  width: 100px;
-  height: 100px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #f1bc9b05;
-}
-.resonance > span:first-child {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  color: var(--peach);
-  line-height: 1.2;
-}
-.resonance > span:last-child {
-  font-size: 10px;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--muted);
-}
-.chart-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: baseline;
-  border-top: 1px solid var(--border);
-  padding-top: 21px;
-  margin-top: 10px;
-}
-.chart-heading h4 {
-  font-size: 15px;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-.chart-heading > span {
-  font-size: 12px;
-  color: var(--muted);
-}
-.legend {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  font-size: 12px;
-  color: var(--muted);
-}
-.legend > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.legend .legend-help {
-  margin-left: auto;
-  font-size: 11px;
-}
-#life-chart {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  margin: 15px 0 2px;
-}
-.slider-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-  margin-top: 0;
-}
-.slider-label strong {
-  font-weight: 500;
-  color: var(--peach);
-  white-space: nowrap;
-}
-.time-slider {
-  width: 100%;
-  accent-color: var(--peach);
-  margin: 10px 0 6px;
-  cursor: ew-resize;
-  min-height: 24px;
-}
-.slider-hint {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 22px;
-}
-.moment {
-  display: flex;
-  gap: 17px;
-  padding: 21px;
-  background: #f1bc9b08;
-  border: 1px solid #f1bc9b23;
-  border-radius: 9px;
-}
-.moment-icon {
-  font-size: 27px;
-  color: var(--peach);
-}
-.moment .eyebrow {
-  font-size: 10px;
-  margin-bottom: 5px;
-}
-.moment h4 {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  font-weight: 400;
-  line-height: 1.3;
-  margin-bottom: 9px;
-}
-.moment p {
-  color: #cec9d1;
-  font-size: 14px;
-  margin-bottom: 10px;
-  line-height: 1.75;
-}
-.moment .cosmic-tip {
-  color: var(--peach);
-  font-size: 13px;
-  margin-bottom: 0;
-}
-.result-actions {
-  padding: 20px 0 12px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.text-button {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--peach);
-  font-size: 13px;
-  text-align: left;
-}
-.result-actions > span {
-  font-size: 12px;
-  color: var(--sage);
-}
-.disclaimer {
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin-bottom: 0;
-}
-.chapter-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.chapter {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 12px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  text-align: left;
-  color: var(--ink);
-  transition:
-    border-color 0.2s,
-    background 0.2s;
-}
-.chapter:hover,
-.chapter[aria-pressed="true"] {
-  border-color: #f1bc9b80;
-  background: #2d2834;
-}
-.chapter-year {
-  font-size: 13px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-.chapter-year span {
-  font-size: 24px;
-  color: var(--peach);
-}
-.chapter h3 {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0;
-}
-.chapter p {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.75;
-}
-.chapter .phase-tag {
-  font-size: 11px;
-  color: var(--sage);
-  margin-top: auto;
-  padding-top: 8px;
-}
-.phase-section {
-  padding-bottom: 86px;
-}
-.phase-section h2 {
-  margin-bottom: 30px;
-}
-.phase-guide {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  border-block: 1px solid var(--border);
-  padding-block: 27px;
-  gap: 24px;
-}
-.phase-item > span {
-  color: var(--peach);
-  font-size: 27px;
-}
-.phase-item h3 {
-  font-size: 14px;
-  margin: 10px 0 8px;
-  font-weight: 500;
-}
-.phase-item p {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0;
-}
-.how {
-  border-top: 1px solid var(--border);
-  padding-block: 65px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 90px;
-}
-.how h2 {
-  font-size: 36px;
-  margin-bottom: 24px;
-}
-.how > div > p:last-child {
-  font-size: 15px;
-  color: var(--muted);
-  max-width: 460px;
-  line-height: 1.8;
-}
-.faq details {
-  border-bottom: 1px solid var(--border);
-}
-summary {
-  font-size: 15px;
-  padding: 21px 25px 21px 0;
-  cursor: pointer;
-  list-style: none;
-  position: relative;
-}
-summary::after {
-  content: "+";
-  position: absolute;
-  right: 2px;
-  color: var(--peach);
-  font-size: 22px;
-  top: 15px;
-}
-details[open] summary::after {
-  content: "−";
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-.faq p {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-.closing {
-  text-align: center;
-  padding-block: 65px 75px;
-  border-top: 1px solid var(--border);
-}
-.closing > span {
-  font-size: 35px;
-  color: var(--peach);
-}
-.closing h2 {
-  font-size: 37px;
-  margin: 15px 0 28px;
-}
-footer {
-  border-top: 1px solid var(--border);
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 110px;
-}
-footer .brand {
-  font-size: 23px;
-}
-footer p,
-footer > span {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 0;
-}
-button:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-[hidden] {
-  display: none !important;
-}
-@media (min-width: 1500px) {
-  .hero {
-    min-height: 710px;
-  }
-}
-@media (max-width: 1100px) {
-  .shell {
-    width: calc(100% - 56px);
-  }
-  .workspace {
-    grid-template-columns: 300px minmax(0, 1fr);
-  }
-  .birth-form {
-    padding: 25px 20px;
-  }
-  .results {
-    padding: 28px 24px;
-  }
-  .hero {
-    min-height: 600px;
-  }
-  h1 {
-    font-size: 49px;
-  }
-  .phase-guide {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .reading-intro {
-    grid-template-columns: 1fr;
-  }
-  .resonance {
-    display: none;
-  }
-  .how {
-    gap: 40px;
-  }
-  .legend .legend-help {
-    display: none;
-  }
-  .orbit-label {
-    font-size: 13px;
-  }
-}
-@media (max-width: 760px) {
-  .shell {
-    width: calc(100% - 36px);
-  }
-  .navigation {
-    height: 83px;
-  }
-  .brand {
-    font-size: 23px;
-  }
-  .brand-symbol {
-    font-size: 34px;
-  }
-  nav {
-    gap: 12px;
-  }
-  nav > a:first-child {
-    display: none;
-  }
-  .nav-cta {
-    padding: 9px 12px;
-    font-size: 12px;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    position: relative;
-    padding-top: 53px;
-    padding-bottom: 20px;
-    gap: 0;
-  }
-  .hero-copy {
-    z-index: 1;
-  }
-  h1 {
-    font-size: clamp(37px, 8.5vw, 58px);
-  }
-  .hero-description {
-    max-width: 460px;
-    font-size: 16px;
-  }
-  .hero .eyebrow {
-    font-size: 10px;
-  }
-  .sky-art {
-    width: min(360px, 85%);
-    justify-self: center;
-    margin-top: -10px;
-  }
-  .label-one {
-    right: -5px;
-  }
-  .promise-strip .shell {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 20px;
-    padding-block: 16px;
-    font-size: 11px;
-  }
-  .section-heading {
-    display: block;
-  }
-  .section-heading > p {
-    margin-top: 16px;
-    font-size: 14px;
-  }
-  h2,
-  .section-heading h2 {
-    font-size: 34px;
-    letter-spacing: -1px;
-  }
-  .experience,
-  .chapters,
-  .phase-section {
-    padding-top: 58px;
-  }
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-  .birth-form {
-    padding: 25px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .person-input {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 0 12px;
-  }
-  .person-label {
-    grid-column: 1/-1;
-  }
-  .person-input label {
-    grid-row: 2;
-  }
-  .person-input input {
-    grid-row: 3;
-  }
-  .results {
-    padding: 25px 20px;
-  }
-  .reading-intro {
-    grid-template-columns: 1fr 78px;
-    gap: 12px;
-  }
-  .resonance {
-    display: flex;
-    width: 78px;
-    height: 78px;
-  }
-  .resonance > span:first-child {
-    font-size: 25px;
-  }
-  .resonance > span:last-child {
-    font-size: 8px;
-  }
-  .reading-intro h3 {
-    font-size: 27px;
-  }
-  .chart-heading {
-    gap: 9px;
-  }
-  .chart-heading h4 {
-    font-size: 13px;
-  }
-  .chart-heading > span {
-    font-size: 11px;
-  }
-  .legend {
-    gap: 13px;
-  }
-  .slider-label {
-    font-size: 12px;
-  }
-  .slider-hint {
-    font-size: 11px;
-  }
-  .moment {
-    padding: 16px;
-    gap: 11px;
-  }
-  .moment h4 {
-    font-size: 22px;
-  }
-  .moment p {
-    font-size: 14px;
-  }
-  .chapter-list {
-    grid-template-columns: 1fr;
-  }
-  .chapter {
-    padding: 22px;
-  }
-  .phase-guide {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .phase-section {
-    padding-bottom: 55px;
-  }
-  .how {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    padding-block: 50px;
-  }
-  .how h2 {
-    font-size: 32px;
-  }
-  .closing h2 {
-    font-size: 30px;
-  }
-  .closing {
-    padding-block: 45px;
-  }
-  footer {
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
-    padding-block: 30px;
-    gap: 15px;
-  }
-  footer > span {
-    width: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-}
-.moment .moment-dynamics {
-  font-size: 12px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-  padding-top: 10px;
-}
-.slider-label {
-  font-size: 14px;
-}
-.chart-heading > span {
-  font-size: 14px;
-}
-.chapter .phase-tag {
-  font-size: 12px;
-}
-</style>
-    <script defer src="data:text/javascript;base64,LyogQnVpbGRsZXNzLCBicm93c2VyLW9ubHkgb3JhY2xlLiBQdXJlIG1vZGVsIGZ1bmN0aW9ucyBhcmUgYWxzbyBleHBvcnRlZCBmb3IgTm9kZSB0ZXN0cy4gKi8KKGZ1bmN0aW9uIChyb290KSB7CiAgInVzZSBzdHJpY3QiOwogIGNvbnN0IHBoYXNlcyA9IFsKICAgIHsKICAgICAgaWQ6ICJzcGFyayIsCiAgICAgIGljb246ICLinKciLAogICAgICBuYW1lOiAiRnVua2VuZmx1ZyIsCiAgICAgIHNob3J0OgogICAgICAgICJWaWVsIEVuZXJnaWUuIEdyb8OfZSBJZGVlbi4gRWluIGd1dGVyIE1vbWVudCBmw7xyIGVpbiBnZW1laW5zYW1lcyDigJ5XYXJ1bSBuaWNodD/igJwuIiwKICAgICAgdGl0bGU6IFsKICAgICAgICAiRXVlciDigJ5XYXJ1bSBlaWdlbnRsaWNoIG5pY2h0P+KAnC1Nb21lbnQuIiwKICAgICAgICAiRGFzIHdpcmQgZWluZSBkaWVzZXIgR2VzY2hpY2h0ZW4uIiwKICAgICAgICAiRXVyZSBLb21mb3J0em9uZSBoYXQgaGV1dGUgZnJlaS4iLAogICAgICAgICJad2VpIElkZWVubWVuc2NoZW4uIEVpbiBzZWhyIHZvbGxlciBLYWxlbmRlci4iLAogICAgICBdLAogICAgICByb21hbmNlOgogICAgICAgICJJaHIgYmVpZGUgaGFidCBnZXJhZGUgc3ltYm9saXNjaGVuIFLDvGNrZW53aW5kLiBBdXMg4oCeTGFzcyB1bnMgaXJnZW5kd2FubiBtYWzigJwga8O2bm50ZSBlbmRsaWNoIGVpbiBnZWJ1Y2h0ZXIgS3VyenRyaXAgd2VyZGVuLiBOdXIgZGllIGdlbWVpbnNhbWUgV29obnVuZyBtdXNzIHZpZWxsZWljaHQgbmljaHQgZ2xlaWNoIGJlaW0gendlaXRlbiBLYWZmZWUgbWl0Z2VwbGFudCB3ZXJkZW4uIiwKICAgICAgZnJpZW5kc2hpcDoKICAgICAgICAiRXVyZSBLdXJ2ZW4gcGFja2VuIHNjaG9uIGRpZSBUYXNjaGUsIHfDpGhyZW5kIGRlciBHcnVwcGVuY2hhdCBub2NoIGFic3RpbW10LiBFaW4gQXVzZmx1ZywgZWluIHZlcnLDvGNrdGVzIFByb2pla3Qgb2RlciBlaW4gQWJlbmQgb2huZSBQbGFuOiBJaHIgbGllZmVydCBldWNoIGdlcmFkZSBnZWdlbnNlaXRpZyBkZW4gYmVzdGVuIEFuc2NodWIuIiwKICAgICAgdGlwOiAiUGxhbnQgZXR3YXMsIGRhcyBrZWluZXIgdm9uIGV1Y2ggYWxsZWluIG1hY2hlbiB3w7xyZGUuIiwKICAgIH0sCiAgICB7CiAgICAgIGlkOiAiaGFybW9ueSIsCiAgICAgIGljb246ICLiiJ4iLAogICAgICBuYW1lOiAiR2xlaWNoa2xhbmciLAogICAgICBzaG9ydDoKICAgICAgICAiw4RobmxpY2hlIFdlbGxlbmzDpG5nZS4gV2VuaWdlciBFcmtsw6RyZW4sIG1laHIg4oCeR2VuYXUgZGFzIG1laW50ZSBpY2jigJwuIiwKICAgICAgdGl0bGU6IFsKICAgICAgICAiSWhyIHZlcnN0ZWh0IHNvZ2FyIGV1cmUgc2NobGVjaHRlbiBXaXR6ZS4iLAogICAgICAgICJHbGVpY2hlIFdlbGxlbmzDpG5nZS4gVmVyZMOkY2h0aWcgZ3V0LiIsCiAgICAgICAgIlp1c2FtbWVuIGbDvGhsdCBzaWNoIGdlcmFkZSB6aWVtbGljaCBsZWljaHQgYW4uIiwKICAgICAgICAiRWluIEJsaWNrLiBad2VpIE1lbnNjaGVuLiBEZXJzZWxiZSBHZWRhbmtlLiIsCiAgICAgIF0sCiAgICAgIHJvbWFuY2U6CiAgICAgICAgIkV1cmUgTGluaWVuIGxpZWdlbiBuYWggYmVpZWluYW5kZXIuIEltIE9yYWtlbCBoZWnDn3QgZGFzOiBlaW4gQmxpY2ssIHp3ZWkgd2lzc2VuZGUgR3JpbnNlciB1bmQgZXJzdGF1bmxpY2ggd2VuaWcgRGlza3Vzc2lvbiBkYXLDvGJlciwgd2FzIGVzIHp1bSBFc3NlbiBnaWJ0LiBHZW5pZcOfdCBkaWUgTsOkaGUsIG9obmUgR2VkYW5rZW5sZXNlbiB6dXIgUGZsaWNodCB6dSBtYWNoZW4uIiwKICAgICAgZnJpZW5kc2hpcDoKICAgICAgICAiSWhyIHNjaGlja3QgZXVjaCB2ZXJtdXRsaWNoIGRlbnNlbGJlbiBHZWRhbmtlbiB6dXIgc2VsYmVuIFplaXQuIEV1cmUgS3VydmVuIGVyesOkaGxlbiB2b24gdW5rb21wbGl6aWVydGVyIE7DpGhlOiB6dXNhbW1lbiBzY2h3ZWlnZW4ga8O2bm5lbiB1bmQgdHJvdHpkZW0gZWluZW4gZmFudGFzdGlzY2hlbiBBYmVuZCBoYWJlbi4gTnVyIGV1cmUgSW5zaWRlciB2ZXJzdGVodCB3ZWl0ZXJoaW4gbmllbWFuZC4iLAogICAgICB0aXA6ICJTYWd0IGVpbm1hbCBsYXV0LCB3YXMgaWhyIGFtIGFuZGVyZW4gc29uc3Qgc3RpbGwgdm9yYXVzc2V0enQuIiwKICAgIH0sCiAgICB7CiAgICAgIGlkOiAiY296eSIsCiAgICAgIGljb246ICLimL4iLAogICAgICBuYW1lOiAiS3VzY2hlbGtvc21vcyIsCiAgICAgIHNob3J0OgogICAgICAgICJXZW5pZ2VyIFdlbHQgZXJvYmVybi4gTWVociBUZWUsIE7DpGhlIHVuZCBlaW5mYWNoIG1hbCBuaWNodHMgbcO8c3Nlbi4iLAogICAgICB0aXRsZTogWwogICAgICAgICJEaWUgV2VsdCBrYW5uIGt1cnogZHJhdcOfZW4gYmxlaWJlbi4iLAogICAgICAgICJFdWVyIHNjaMO2bnN0ZXIgUGxhbjoga2VpbiBncm/Dn2VyIFBsYW4uIiwKICAgICAgICAiSGV1dGUgbXVzcyBuaWVtYW5kIGRpZSBXZWx0IHJldHRlbi4iLAogICAgICAgICJFaW4gbGVpc2VzIEthcGl0ZWwgbWl0IHZpZWwgTsOkaGUuIiwKICAgICAgXSwKICAgICAgcm9tYW5jZToKICAgICAgICAiQmVpZGUgS3VydmVuIHdlcmRlbiBsZWlzZXIuIERhcyBPcmFrZWwgc2NobMOkZ3QgZWluZW4gQWJlbmQgdm9yLCBkZXIga2VpbmUgU3RvcnkgYnJhdWNodDogTGllYmxpbmdzZXNzZW4sIERlY2tlLCBIYW5keSB3ZWcuIFdlbmlnZXIgRmV1ZXJ3ZXJrIGJlZGV1dGV0IGhpZXIgbmljaHQgd2VuaWdlciBHZWbDvGhsLiBNYW5jaG1hbCBpc3QgWnVoYXVzZSBlYmVuIGVpbiBNZW5zY2guIiwKICAgICAgZnJpZW5kc2hpcDoKICAgICAgICAiSWhyIG3DvHNzdCBldWNoIGdlcmFkZSBuaWNodHMgYmV3ZWlzZW4uIEVpbiBTcGF6aWVyZ2FuZyBzdGF0dCBlaW5lcyBGZXN0aXZhbHMsIFRlZSBzdGF0dCBUYWdlc3Byb2dyYW1tOiBEaWVzZSBGcmV1bmRzY2hhZnQgZGFyZiBhdWNoIGltIEVuZXJnaWVzcGFybW9kdXMgbGF1ZmVuLiBFY2h0ZSBOw6RoZSBicmF1Y2h0IGtlaW5lbiB2b2xsZW4gS2FsZW5kZXIuIiwKICAgICAgdGlwOiAiVmVyYWJyZWRldCBldWNoIHp1IGV0d2FzLCBkYXMga2VpbmUgT3JnYW5pc2F0aW9uIGJyYXVjaHQuIiwKICAgIH0sCiAgICB7CiAgICAgIGlkOiAic3BhY2UiLAogICAgICBpY29uOiAi4peMIiwKICAgICAgbmFtZTogIkVpZ2VuZSBVbWxhdWZiYWhuIiwKICAgICAgc2hvcnQ6ICJad2VpIFRlbXBpLCBlaW5lIFZlcmJpbmR1bmcuIFJhdW0gbGFzc2VuIGthbm4gemllbWxpY2ggbmFoIHNlaW4uIiwKICAgICAgdGl0bGU6IFsKICAgICAgICAiRWluZSBQZXJzb24gd2lsbCBsb3MuIERpZSBhbmRlcmUgZXJzdCBtYWwgYXVmcyBTb2ZhLiIsCiAgICAgICAgIk7DpGhlIGRhcmYgYXVjaCBldHdhcyBBYnN0YW5kIGhhYmVuLiIsCiAgICAgICAgIlp3ZWkgVGVtcGkgYnJhdWNoZW4ga2VpbmVuIFdldHRsYXVmLiIsCiAgICAgICAgIkVpbiBiaXNzY2hlbiBGcmVpcmF1bSBzdGVodCBldWNoIGd1dC4iLAogICAgICBdLAogICAgICByb21hbmNlOgogICAgICAgICJFdXJlIEt1cnZlbiB6aWVoZW4gaW4gdW50ZXJzY2hpZWRsaWNoZSBSaWNodHVuZ2VuLiBFaW5lIFBlcnNvbiBoYXQgSWRlZW4gZsO8ciBkcmVpIExlYmVuLCBkaWUgYW5kZXJlIG3DtmNodGUgZXJzdCBtYWwgaWhyZSBOYWNocmljaHRlbiBiZWFudHdvcnRlbi4gTWFjaHQgZGFyYXVzIGtlaW5lbiBMaWViZXN0ZXN0OiBVbnRlcnNjaGllZGxpY2hlcyBUZW1wbyBpc3Qga2VpbmUgdmVyc3RlY2t0ZSBCb3RzY2hhZnQuIiwKICAgICAgZnJpZW5kc2hpcDoKICAgICAgICAiRWluZSBQZXJzb24gc3RhcnRldCBkaWUgbsOkY2hzdGUgQWJlbnRldWVyZ3J1cHBlLCBkaWUgYW5kZXJlIHJlYWdpZXJ0IG1pdCDigJ5rbGluZ3QgZ3V04oCcIHVuZCB2ZXJzY2h3aW5kZXQuIExhdXQgT3Jha2VsIGJyYXVjaHQgaWhyIGdlcmFkZSB1bnRlcnNjaGllZGxpY2hlIERpbmdlLiBFaW4gZWhybGljaGVzIOKAnkRpZXNlIFdvY2hlIHdlbmlnIEFra3XigJwgaXN0IGhpbGZyZWljaGVyIGFscyBlaW4gYmVsZWlkaWd0ZXMgU2Nod2VpZ2VuLiIsCiAgICAgIHRpcDogIkZyYWd0OiDigJ5CcmF1Y2hzdCBkdSBnZXJhZGUgR2VzZWxsc2NoYWZ0IG9kZXIgWmVpdCBmw7xyIGRpY2g/4oCcIiwKICAgIH0sCiAgICB7CiAgICAgIGlkOiAidHVybiIsCiAgICAgIGljb246ICLinLoiLAogICAgICBuYW1lOiAiUGxvdCBUd2lzdCIsCiAgICAgIHNob3J0OgogICAgICAgICJFdHdhcyBiZXdlZ3Qgc2ljaC4gQWx0ZSBQbMOkbmUgZMO8cmZlbiBlaW5lIG5ldWUgUmljaHR1bmcgYmVrb21tZW4uIiwKICAgICAgdGl0bGU6IFsKICAgICAgICAiRGFzIHN0YW5kIHNvIG5pY2h0IGltIERyZWhidWNoLiIsCiAgICAgICAgIkV1ZXIgbsOkY2hzdGVzIEthcGl0ZWwgaGF0IGVpbmUgw5xiZXJyYXNjaHVuZy4iLAogICAgICAgICJEZXIgUGxhbiDDpG5kZXJ0IHNpY2guIElociBkw7xyZnQgbWl0LiIsCiAgICAgICAgIlZpZWxsZWljaHQgYmVnaW5udCBoaWVyIGV1ZXIgbmV1ZXMgUml0dWFsLiIsCiAgICAgIF0sCiAgICAgIHJvbWFuY2U6CiAgICAgICAgIkVpbmUgZXVyZXIgS3VydmVuIG1hY2h0IGVpbmVuIGRldXRsaWNoZW4gU2NobGVua2VyLiBEYXMgT3Jha2VsIHfDvHJkZSBqZXR6dCBkcmFtYXRpc2NoIGRpZSBNdXNpayBhdWZkcmVoZW4uIElociBrw7ZubnQgZXMgcnVoaWdlciBhbmdlaGVuOiBFaW4gbmV1ZXMgVm9yaGFiZW4sIGVpbmUgYW5kZXJlIEdld29obmhlaXQgb2RlciBlaW4gdW5nZXdvaG50IGVocmxpY2hlcyBHZXNwcsOkY2ggYnJpbmd0IEJld2VndW5nIGlucyBXaXIuIiwKICAgICAgZnJpZW5kc2hpcDoKICAgICAgICAiTWluZGVzdGVucyBlaW5lIEt1cnZlIHdlY2hzZWx0IGRpZSBSaWNodHVuZy4gVmllbGxlaWNodCDDpG5kZXJuIHNpY2ggSW50ZXJlc3NlbiwgUm91dGluZW4gb2RlciBldXJlIExpZWJsaW5nc2tuZWlwZS4gTmljaHQgamVkZSBWZXLDpG5kZXJ1bmcgaXN0IGVpbiBBYnNjaGllZC4gTWFuY2htYWwgYnJhdWNodCBkaWUgYWx0ZSBGcmV1bmRzY2hhZnQgZWluZmFjaCBlaW4gbmV1ZXMgZ2VtZWluc2FtZXMgUml0dWFsLiIsCiAgICAgIHRpcDogIkZyYWd0IGV1Y2g6IOKAnldhcyBtw7ZjaHRlbiB3aXIgZWlubWFsIGdhbnogYW5kZXJzIG1hY2hlbj/igJwiLAogICAgfSwKICAgIHsKICAgICAgaWQ6ICJzdG9ybSIsCiAgICAgIGljb246ICLPnyIsCiAgICAgIG5hbWU6ICJHZXdpdHRlcmx1ZnQiLAogICAgICBzaG9ydDoKICAgICAgICAiSG9oZSBTcGFubnVuZywgdmVyc2NoaWVkZW5lIFJpY2h0dW5nZW4uIEVyc3QgZHVyY2hhdG1lbiwgZGFubiB0aXBwZW4uIiwKICAgICAgdGl0bGU6IFsKICAgICAgICAiQml0dGUga2VpbmUgR3J1bmRzYXR6ZGlza3Vzc2lvbiBtaXQgSHVuZ2VyLiIsCiAgICAgICAgIkRpZSBTdGVybmUgZW1wZmVobGVuOiBOYWNocmljaHQgbm9jaCBtYWwgbGVzZW4uIiwKICAgICAgICAiTmljaHQgamVkZXMg4oCeT2theeKAnCBpc3QgZWluZSBTdGFhdHNrcmlzZS4iLAogICAgICAgICJFaW5tYWwgZHVyY2hhdG1lbiwgYmV2b3IgZGVyIENoYXQgYnJlbm50LiIsCiAgICAgIF0sCiAgICAgIHJvbWFuY2U6CiAgICAgICAgIkV1cmUgc3ltYm9saXNjaGVuIEVuZXJnaWVuIGxpZWdlbiBnZXJhZGUgd2VpdCBhdXNlaW5hbmRlci4gRGllIFNww7xsbWFzY2hpbmUga8O2bm50ZSBwbMO2dHpsaWNoIHp1ciBwaGlsb3NvcGhpc2NoZW4gRnJhZ2Ugd2VyZGVuLiBEYXMgaXN0IGltIE9yYWtlbCBkaWUgRWlubGFkdW5nLCBBbm5haG1lbiB6dSBwcsO8ZmVuOiDigJ5NZWluc3QgZHUgZGFzIHNvP+KAnCBzY2hsw6RndCBqZWRlcyBiZWxlaWRpZ3RlIOKAnlNjaG9uIGd1dOKAnC4iLAogICAgICBmcmllbmRzaGlwOgogICAgICAgICJFdXJlIExpbmllbiBzaW5kIHNpY2ggZ2VyYWRlIG5pY2h0IGVpbmlnLiBFaW4gZmxhcHNpZ2VyIFNwcnVjaCBrw7ZubnRlIGFuZGVycyBsYW5kZW4gYWxzIGdlZGFjaHQsIGVpbiDigJ5Pa2F5LuKAnCB3aWUgZWluZSBkaXBsb21hdGlzY2hlIEtyaXNlIHdpcmtlbi4gUnVmdCBsaWViZXIga3VyeiBhbiwgYmV2b3IgaWhyIGF1cyBlaW5lbSBQdW5rdCBhbSBTYXR6ZW5kZSBlaW5lIGdhbnplIFZlcnNjaHfDtnJ1bmcgbWFjaHQuIiwKICAgICAgdGlwOiAiRXJzdCBldHdhcyBlc3Nlbi4gRGFubiBuYWNoZnJhZ2VuLiBEYW5uIGVyc3QgaW50ZXJwcmV0aWVyZW4uIiwKICAgIH0sCiAgXTsKICBmdW5jdGlvbiBwYXJzZUJpcnRoKHZhbHVlKSB7CiAgICBpZiAoIS9eXGR7NH0tXGR7Mn0tXGR7Mn0kLy50ZXN0KHZhbHVlKSkKICAgICAgdGhyb3cgbmV3IEVycm9yKCJCaXR0ZSBlaW4gdm9sbHN0w6RuZGlnZXMgR2VidXJ0c2RhdHVtIGVpbmdlYmVuLiIpOwogICAgY29uc3QgW3llYXIsIG1vbnRoLCBkYXldID0gdmFsdWUuc3BsaXQoIi0iKS5tYXAoTnVtYmVyKTsKICAgIGNvbnN0IGRhdGUgPSBuZXcgRGF0ZShEYXRlLlVUQyh5ZWFyLCBtb250aCAtIDEsIGRheSkpOwogICAgaWYgKAogICAgICB5ZWFyIDwgMTkwMCB8fAogICAgICBkYXRlLmdldFVUQ0Z1bGxZZWFyKCkgIT09IHllYXIgfHwKICAgICAgZGF0ZS5nZXRVVENNb250aCgpICE9PSBtb250aCAtIDEgfHwKICAgICAgZGF0ZS5nZXRVVENEYXRlKCkgIT09IGRheQogICAgKQogICAgICB0aHJvdyBuZXcgRXJyb3IoIkJpdHRlIGVpbiBnw7xsdGlnZXMgR2VidXJ0c2RhdHVtIGFiIDE5MDAgZWluZ2ViZW4uIik7CiAgICByZXR1cm4geyB5ZWFyLCBtb250aCwgZGF5LCBkYXRlIH07CiAgfQogIGZ1bmN0aW9uIG1ha2VQZXJzb24obmFtZSwgYmlydGgpIHsKICAgIGNvbnN0IHBhcnNlZCA9IHBhcnNlQmlydGgoYmlydGgpOwogICAgY29uc3QgZGlnaXRzID0gU3RyaW5nKAogICAgICBOdW1iZXIoCiAgICAgICAgU3RyaW5nKHBhcnNlZC5kYXkpLnBhZFN0YXJ0KDIsICIwIikgKwogICAgICAgICAgU3RyaW5nKHBhcnNlZC5tb250aCkucGFkU3RhcnQoMiwgIjAiKSwKICAgICAgKSAqIHBhcnNlZC55ZWFyLAogICAgKQogICAgICAuc3BsaXQoIiIpCiAgICAgIC5tYXAoTnVtYmVyKTsKICAgIHJldHVybiB7CiAgICAgIG5hbWU6IG5hbWUudHJpbSgpLAogICAgICAuLi5wYXJzZWQsCiAgICAgIGRpZ2l0cywKICAgICAgYmlydGhNb250aDogcGFyc2VkLnllYXIgKiAxMiArIHBhcnNlZC5tb250aCAtIDEsCiAgICB9OwogIH0KICBmdW5jdGlvbiB2YWx1ZUF0KHBlcnNvbiwgbW9udGgpIHsKICAgIGNvbnN0IGFnZSA9IChtb250aCAtIHBlcnNvbi5iaXJ0aE1vbnRoKSAvIDEyOwogICAgY29uc3QgaW5kZXggPSBNYXRoLmZsb29yKGFnZSksCiAgICAgIGZyYWN0aW9uID0gYWdlIC0gaW5kZXgsCiAgICAgIHNpemUgPSBwZXJzb24uZGlnaXRzLmxlbmd0aDsKICAgIGNvbnN0IGN1cnJlbnQgPSBwZXJzb24uZGlnaXRzWygoaW5kZXggJSBzaXplKSArIHNpemUpICUgc2l6ZV07CiAgICBjb25zdCBuZXh0ID0gcGVyc29uLmRpZ2l0c1soKChpbmRleCArIDEpICUgc2l6ZSkgKyBzaXplKSAlIHNpemVdOwogICAgcmV0dXJuIGN1cnJlbnQgKyAobmV4dCAtIGN1cnJlbnQpICogZnJhY3Rpb247CiAgfQogIGZ1bmN0aW9uIGNsYXNzaWZ5KGEsIGIsIGRlbHRhQSwgZGVsdGFCKSB7CiAgICBjb25zdCBkaWZmZXJlbmNlID0gTWF0aC5hYnMoYSAtIGIpOwogICAgaWYgKGRpZmZlcmVuY2UgPj0gNSkgcmV0dXJuIHBoYXNlc1s1XTsKICAgIGlmIChhID49IDYgJiYgYiA+PSA2KSByZXR1cm4gcGhhc2VzWzBdOwogICAgaWYgKGEgPD0gMyAmJiBiIDw9IDMpIHJldHVybiBwaGFzZXNbMl07CiAgICBpZiAoTWF0aC5tYXgoTWF0aC5hYnMoZGVsdGFBKSwgTWF0aC5hYnMoZGVsdGFCKSkgPj0gMi40KSByZXR1cm4gcGhhc2VzWzRdOwogICAgaWYgKGRpZmZlcmVuY2UgPD0gMS44KSByZXR1cm4gcGhhc2VzWzFdOwogICAgcmV0dXJuIHBoYXNlc1szXTsKICB9CiAgZnVuY3Rpb24gcmVhZGluZ0F0KHBlb3BsZSwgbW9udGgpIHsKICAgIGNvbnN0IFthLCBiXSA9IHBlb3BsZS5tYXAoKHBlcnNvbikgPT4gdmFsdWVBdChwZXJzb24sIG1vbnRoKSk7CiAgICBjb25zdCBkZWx0YXMgPSBwZW9wbGUubWFwKAogICAgICAocGVyc29uLCBpbmRleCkgPT4gW2EsIGJdW2luZGV4XSAtIHZhbHVlQXQocGVyc29uLCBtb250aCAtIDYpLAogICAgKTsKICAgIHJldHVybiB7IGEsIGIsIHBoYXNlOiBjbGFzc2lmeShhLCBiLCAuLi5kZWx0YXMpIH07CiAgfQogIGZ1bmN0aW9uIHpvZGlhYyhwZXJzb24pIHsKICAgIC8vIENvbnZlbnRpb25hbCB0cm9waWNhbCBkYXRlIHJhbmdlcywgZGVjb3JhdGl2ZSBvbmx5OyBubyBhc3Ryb25vbWljYWwgY2FsY3VsYXRpb24uCiAgICBjb25zdCBzaWducyA9IFsKICAgICAgIlN0ZWluYm9jayDimZEiLAogICAgICAiV2Fzc2VybWFubiDimZIiLAogICAgICAiRmlzY2hlIOKZkyIsCiAgICAgICJXaWRkZXIg4pmIIiwKICAgICAgIlN0aWVyIOKZiSIsCiAgICAgICJad2lsbGluZ2Ug4pmKIiwKICAgICAgIktyZWJzIOKZiyIsCiAgICAgICJMw7Z3ZSDimYwiLAogICAgICAiSnVuZ2ZyYXUg4pmNIiwKICAgICAgIldhYWdlIOKZjiIsCiAgICAgICJTa29ycGlvbiDimY8iLAogICAgICAiU2Now7x0emUg4pmQIiwKICAgIF07CiAgICBjb25zdCBib3VuZGFyaWVzID0gWzIwLCAxOSwgMjEsIDIwLCAyMSwgMjEsIDIzLCAyMywgMjMsIDIzLCAyMiwgMjJdOwogICAgcmV0dXJuIHNpZ25zWwogICAgICAocGVyc29uLm1vbnRoIC0KICAgICAgICAxICsKICAgICAgICAocGVyc29uLmRheSA+PSBib3VuZGFyaWVzW3BlcnNvbi5tb250aCAtIDFdID8gMSA6IDApKSAlCiAgICAgICAgMTIKICAgIF07CiAgfQogIGNvbnN0IGFwaSA9IHsKICAgIHBoYXNlcywKICAgIHBhcnNlQmlydGgsCiAgICBtYWtlUGVyc29uLAogICAgdmFsdWVBdCwKICAgIGNsYXNzaWZ5LAogICAgcmVhZGluZ0F0LAogICAgem9kaWFjLAogIH07CiAgaWYgKHR5cGVvZiBtb2R1bGUgIT09ICJ1bmRlZmluZWQiICYmIG1vZHVsZS5leHBvcnRzKSBtb2R1bGUuZXhwb3J0cyA9IGFwaTsKICBpZiAodHlwZW9mIGRvY3VtZW50ID09PSAidW5kZWZpbmVkIikgcmV0dXJuOwogIGNvbnN0ICQgPSAoc2VsZWN0b3IpID0+IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3Ioc2VsZWN0b3IpLAogICAgZm9ybSA9ICQoIiNiaXJ0aC1mb3JtIiksCiAgICBzbGlkZXIgPSAkKCIjdGltZS1zbGlkZXIiKTsKICBjb25zdCB0b2RheSA9IG5ldyBEYXRlKCk7CiAgY29uc3QgbG9jYWxJU08gPSBbCiAgICB0b2RheS5nZXRGdWxsWWVhcigpLAogICAgU3RyaW5nKHRvZGF5LmdldE1vbnRoKCkgKyAxKS5wYWRTdGFydCgyLCAiMCIpLAogICAgU3RyaW5nKHRvZGF5LmdldERhdGUoKSkucGFkU3RhcnQoMiwgIjAiKSwKICBdLmpvaW4oIi0iKTsKICBjb25zdCBzdGFydE1vbnRoID0gdG9kYXkuZ2V0RnVsbFllYXIoKSAqIDEyICsgdG9kYXkuZ2V0TW9udGgoKTsKICBsZXQgcGVvcGxlLAogICAgaG9yaXpvbiA9IDUsCiAgICByZWxhdGlvbnNoaXAgPSAicm9tYW5jZSIsCiAgICBzZWxlY3RlZCA9IDAsCiAgICBleGFtcGxlID0gdHJ1ZSwKICAgIHNoYXJlVGV4dCA9ICIiOwogIGNvbnN0IG1vbnRoTGFiZWwgPSAobW9udGgpID0+CiAgICBuZXcgSW50bC5EYXRlVGltZUZvcm1hdCgiZGUtREUiLCB7CiAgICAgIG1vbnRoOiAibG9uZyIsCiAgICAgIHllYXI6ICJudW1lcmljIiwKICAgICAgdGltZVpvbmU6ICJVVEMiLAogICAgfSkuZm9ybWF0KG5ldyBEYXRlKERhdGUuVVRDKE1hdGguZmxvb3IobW9udGggLyAxMiksIG1vbnRoICUgMTIsIDEpKSk7CiAgY29uc3QgeWVhckxhYmVsID0gKG1vbnRoKSA9PiBTdHJpbmcoTWF0aC5mbG9vcihtb250aCAvIDEyKSk7CiAgY29uc3QgZWwgPSAodGFnLCBhdHRycyA9IHt9LCB0ZXh0ID0gIiIpID0+IHsKICAgIGNvbnN0IG5vZGUgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoImh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiwgdGFnKTsKICAgIE9iamVjdC5lbnRyaWVzKGF0dHJzKS5mb3JFYWNoKChba2V5LCB2YWx1ZV0pID0+CiAgICAgIG5vZGUuc2V0QXR0cmlidXRlKGtleSwgU3RyaW5nKHZhbHVlKSksCiAgICApOwogICAgbm9kZS50ZXh0Q29udGVudCA9IHRleHQ7CiAgICByZXR1cm4gbm9kZTsKICB9OwogIGNvbnN0IHNldCA9IChzZWxlY3RvciwgdGV4dCkgPT4gewogICAgJChzZWxlY3RvcikudGV4dENvbnRlbnQgPSB0ZXh0OwogIH07CiAgWyIjZGF0ZS1vbmUiLCAiI2RhdGUtdHdvIl0uZm9yRWFjaCgoc2VsZWN0b3IpID0+IHsKICAgICQoc2VsZWN0b3IpLm1heCA9IGxvY2FsSVNPOwogIH0pOwogIGZ1bmN0aW9uIGJ1aWxkQ2hhcnQoKSB7CiAgICBjb25zdCBjaGFydCA9ICQoIiNsaWZlLWNoYXJ0Iik7CiAgICBjaGFydC5yZXBsYWNlQ2hpbGRyZW4oCiAgICAgIGVsKCJ0aXRsZSIsIHsgaWQ6ICJjaGFydC10aXRsZSIgfSwgIkV1cmUgc3ltYm9saXNjaGVuIFp1a3VuZnRza3VydmVuIiksCiAgICAgIGVsKAogICAgICAgICJkZXNjIiwKICAgICAgICB7IGlkOiAiY2hhcnQtZGVzY3JpcHRpb24iIH0sCiAgICAgICAgIlp3ZWkgc3BpZWxlcmlzY2hlIEVuZXJnaWVrdXJ2ZW4uIERlciBNb25hdHNyZWdsZXIgZGFydW50ZXIgemVpZ3QgZGllIHp1Z2Vow7ZyaWdlIERldXR1bmcuIEtlaW5lIGVjaHRlIFByb2dub3NlLiIsCiAgICAgICksCiAgICApOwogICAgY29uc3Qgd2lkdGggPSA2OTIsCiAgICAgIGxlZnQgPSAzOCwKICAgICAgdG9wID0gMTcsCiAgICAgIGhlaWdodCA9IDE3OTsKICAgIGNvbnN0IHggPSAob2Zmc2V0KSA9PiBsZWZ0ICsgKG9mZnNldCAvIChob3Jpem9uICogMTIpKSAqIHdpZHRoLAogICAgICB5ID0gKHZhbHVlKSA9PiB0b3AgKyBoZWlnaHQgLSAodmFsdWUgLyA5KSAqIGhlaWdodDsKICAgIGNvbnN0IGRlZnMgPSBlbCgiZGVmcyIpOwogICAgWyIjZjFiYzliIiwgIiNiNmNhYmIiXS5mb3JFYWNoKChjb2xvciwgaSkgPT4gewogICAgICBjb25zdCBncmFkaWVudCA9IGVsKCJsaW5lYXJHcmFkaWVudCIsIHsKICAgICAgICBpZDogYGFyZWEtJHtpfWAsCiAgICAgICAgeDE6IDAsCiAgICAgICAgeTE6IDAsCiAgICAgICAgeDI6IDAsCiAgICAgICAgeTI6IDEsCiAgICAgIH0pOwogICAgICBncmFkaWVudC5hcHBlbmQoCiAgICAgICAgZWwoInN0b3AiLCB7CiAgICAgICAgICBvZmZzZXQ6ICIwJSIsCiAgICAgICAgICAic3RvcC1jb2xvciI6IGNvbG9yLAogICAgICAgICAgInN0b3Atb3BhY2l0eSI6ICIuMTMiLAogICAgICAgIH0pLAogICAgICAgIGVsKCJzdG9wIiwgewogICAgICAgICAgb2Zmc2V0OiAiMTAwJSIsCiAgICAgICAgICAic3RvcC1jb2xvciI6IGNvbG9yLAogICAgICAgICAgInN0b3Atb3BhY2l0eSI6ICIwIiwKICAgICAgICB9KSwKICAgICAgKTsKICAgICAgZGVmcy5hcHBlbmQoZ3JhZGllbnQpOwogICAgfSk7CiAgICBjaGFydC5hcHBlbmQoZGVmcyk7CiAgICBbMCwgMywgNiwgOV0uZm9yRWFjaCgodmFsdWUpID0+IHsKICAgICAgY2hhcnQuYXBwZW5kKAogICAgICAgIGVsKCJsaW5lIiwgewogICAgICAgICAgeDE6IGxlZnQsCiAgICAgICAgICB4MjogbGVmdCArIHdpZHRoLAogICAgICAgICAgeTE6IHkodmFsdWUpLAogICAgICAgICAgeTI6IHkodmFsdWUpLAogICAgICAgICAgc3Ryb2tlOiAiI2ZmZmZmZjEyIiwKICAgICAgICB9KSwKICAgICAgICBlbCgKICAgICAgICAgICJ0ZXh0IiwKICAgICAgICAgIHsKICAgICAgICAgICAgeDogbGVmdCAtIDE2LAogICAgICAgICAgICB5OiB5KHZhbHVlKSArIDUsCiAgICAgICAgICAgIGZpbGw6ICIjYjliNWMxIiwKICAgICAgICAgICAgImZvbnQtc2l6ZSI6IDEzLAogICAgICAgICAgICAidGV4dC1hbmNob3IiOiAiZW5kIiwKICAgICAgICAgIH0sCiAgICAgICAgICBTdHJpbmcodmFsdWUpLAogICAgICAgICksCiAgICAgICk7CiAgICB9KTsKICAgIGNvbnN0IHN0ZXAgPSBob3Jpem9uID09PSAxMCA/IDIgOiAxOwogICAgZm9yIChsZXQgb2Zmc2V0ID0gMDsgb2Zmc2V0IDw9IGhvcml6b24gKiAxMjsgb2Zmc2V0ICs9IHN0ZXAgKiAxMikKICAgICAgY2hhcnQuYXBwZW5kKAogICAgICAgIGVsKAogICAgICAgICAgInRleHQiLAogICAgICAgICAgewogICAgICAgICAgICB4OiB4KG9mZnNldCksCiAgICAgICAgICAgIHk6IDIyNiwKICAgICAgICAgICAgZmlsbDogIiNiOWI1YzEiLAogICAgICAgICAgICAiZm9udC1zaXplIjogMTMsCiAgICAgICAgICAgICJ0ZXh0LWFuY2hvciI6ICJtaWRkbGUiLAogICAgICAgICAgfSwKICAgICAgICAgIHllYXJMYWJlbChzdGFydE1vbnRoICsgb2Zmc2V0KSwKICAgICAgICApLAogICAgICApOwogICAgcGVvcGxlLmZvckVhY2goKHBlcnNvbiwgaSkgPT4gewogICAgICBjb25zdCBwb2ludHMgPSBBcnJheS5mcm9tKHsgbGVuZ3RoOiBob3Jpem9uICogMTIgKyAxIH0sIChfLCBvZmZzZXQpID0+IFsKICAgICAgICB4KG9mZnNldCksCiAgICAgICAgeSh2YWx1ZUF0KHBlcnNvbiwgc3RhcnRNb250aCArIG9mZnNldCkpLAogICAgICBdKTsKICAgICAgY29uc3QgbGluZSA9IHBvaW50cwogICAgICAgIC5tYXAoCiAgICAgICAgICAoW3B4LCBweV0sIGluZGV4KSA9PgogICAgICAgICAgICBgJHtpbmRleCA/ICJMIiA6ICJNIn0ke3B4LnRvRml4ZWQoMil9LCR7cHkudG9GaXhlZCgyKX1gLAogICAgICAgICkKICAgICAgICAuam9pbigiICIpOwogICAgICBjaGFydC5hcHBlbmQoCiAgICAgICAgZWwoInBhdGgiLCB7CiAgICAgICAgICBkOgogICAgICAgICAgICBsaW5lICsKICAgICAgICAgICAgYCBMJHt4KGhvcml6b24gKiAxMil9LCR7dG9wICsgaGVpZ2h0fSBMJHtsZWZ0fSwke3RvcCArIGhlaWdodH0gWmAsCiAgICAgICAgICBmaWxsOiBgdXJsKCNhcmVhLSR7aX0pYCwKICAgICAgICB9KSwKICAgICAgICBlbCgicGF0aCIsIHsKICAgICAgICAgIGQ6IGxpbmUsCiAgICAgICAgICBmaWxsOiAibm9uZSIsCiAgICAgICAgICBzdHJva2U6IGkgPyAiI2I2Y2FiYiIgOiAiI2YxYmM5YiIsCiAgICAgICAgICAic3Ryb2tlLXdpZHRoIjogMi43LAogICAgICAgICAgInN0cm9rZS1saW5lam9pbiI6ICJyb3VuZCIsCiAgICAgICAgICAic3Ryb2tlLWxpbmVjYXAiOiAicm91bmQiLAogICAgICAgIH0pLAogICAgICApOwogICAgfSk7CiAgICBjaGFydC5hcHBlbmQoCiAgICAgIGVsKCJsaW5lIiwgewogICAgICAgIGlkOiAiY3Vyc29yIiwKICAgICAgICB4MTogeChzZWxlY3RlZCksCiAgICAgICAgeDI6IHgoc2VsZWN0ZWQpLAogICAgICAgIHkxOiB0b3AsCiAgICAgICAgeTI6IHRvcCArIGhlaWdodCwKICAgICAgICBzdHJva2U6ICIjZjNlZGU2IiwKICAgICAgICAic3Ryb2tlLW9wYWNpdHkiOiAiLjQ1IiwKICAgICAgICAic3Ryb2tlLWRhc2hhcnJheSI6ICI0IDUiLAogICAgICB9KSwKICAgICk7CiAgICBwZW9wbGUuZm9yRWFjaCgocGVyc29uLCBpKSA9PgogICAgICBjaGFydC5hcHBlbmQoCiAgICAgICAgZWwoImNpcmNsZSIsIHsKICAgICAgICAgIGlkOiBgZG90LSR7aX1gLAogICAgICAgICAgY3g6IHgoc2VsZWN0ZWQpLAogICAgICAgICAgY3k6IHkodmFsdWVBdChwZXJzb24sIHN0YXJ0TW9udGggKyBzZWxlY3RlZCkpLAogICAgICAgICAgcjogNSwKICAgICAgICAgIGZpbGw6IGkgPyAiI2I2Y2FiYiIgOiAiI2YxYmM5YiIsCiAgICAgICAgICBzdHJva2U6ICIjMjIyMjJmIiwKICAgICAgICAgICJzdHJva2Utd2lkdGgiOiAzLAogICAgICAgIH0pLAogICAgICApLAogICAgKTsKICB9CiAgZnVuY3Rpb24gcGhhc2VUaXRsZShwaGFzZSwgbW9udGgpIHsKICAgIHJldHVybiBwaGFzZS50aXRsZVsKICAgICAgKE1hdGguZmxvb3IobW9udGggLyAxMikgKyAobW9udGggJSAxMikgKyBwZW9wbGVbMF0uZGF5ICsgcGVvcGxlWzFdLmRheSkgJQogICAgICAgIHBoYXNlLnRpdGxlLmxlbmd0aAogICAgXTsKICB9CiAgZnVuY3Rpb24gdXBkYXRlTW9tZW50KCkgewogICAgY29uc3QgbW9udGggPSBzdGFydE1vbnRoICsgc2VsZWN0ZWQsCiAgICAgIHsgYSwgYiwgcGhhc2UgfSA9IHJlYWRpbmdBdChwZW9wbGUsIG1vbnRoKTsKICAgIGNvbnN0IHRpdGxlID0gcGhhc2VUaXRsZShwaGFzZSwgbW9udGgpOwogICAgc2V0KCIjc2VsZWN0ZWQtbW9udGgiLCBtb250aExhYmVsKG1vbnRoKSk7CiAgICBzZXQoIiNtb21lbnQtaWNvbiIsIHBoYXNlLmljb24pOwogICAgc2V0KCIjbW9tZW50LXBoYXNlIiwgcGhhc2UubmFtZS50b0xvY2FsZVVwcGVyQ2FzZSgiZGUtREUiKSk7CiAgICBzZXQoIiNtb21lbnQtdGl0bGUiLCB0aXRsZSk7CiAgICBzZXQoIiNtb21lbnQtdGV4dCIsIHBoYXNlW3JlbGF0aW9uc2hpcF0pOwogICAgc2V0KAogICAgICAiI21vbWVudC1keW5hbWljcyIsCiAgICAgIGAke3Blb3BsZVswXS5uYW1lfTogJHthLnRvRml4ZWQoMSkucmVwbGFjZSgiLiIsICIsIil9IMK3ICR7cGVvcGxlWzFdLm5hbWV9OiAke2IudG9GaXhlZCgxKS5yZXBsYWNlKCIuIiwgIiwiKX0gdm9uIDkgc3ltYm9saXNjaGVuIEVuZXJnaWVwdW5rdGVuYCwKICAgICk7CiAgICBzZXQoIiNtb21lbnQtdGlwIiwgIkV1ZXIga29zbWlzY2hlciBBdWZ0cmFnOiAiICsgcGhhc2UudGlwKTsKICAgIGNvbnN0IHggPSAzOCArIChzZWxlY3RlZCAvIChob3Jpem9uICogMTIpKSAqIDY5MjsKICAgICQoIiNjdXJzb3IiKS5zZXRBdHRyaWJ1dGUoIngxIiwgeCk7CiAgICAkKCIjY3Vyc29yIikuc2V0QXR0cmlidXRlKCJ4MiIsIHgpOwogICAgW2EsIGJdLmZvckVhY2goKHZhbHVlLCBpKSA9PiB7CiAgICAgICQoYCNkb3QtJHtpfWApLnNldEF0dHJpYnV0ZSgiY3giLCB4KTsKICAgICAgJChgI2RvdC0ke2l9YCkuc2V0QXR0cmlidXRlKCJjeSIsIDE3ICsgMTc5IC0gKHZhbHVlIC8gOSkgKiAxNzkpOwogICAgfSk7CiAgICBzZXQoCiAgICAgICIjY2hhcnQtZGVzY3JpcHRpb24iLAogICAgICBgJHttb250aExhYmVsKG1vbnRoKX06ICR7cGVvcGxlWzBdLm5hbWV9ICR7YS50b0ZpeGVkKDEpfSB2b24gOSwgJHtwZW9wbGVbMV0ubmFtZX0gJHtiLnRvRml4ZWQoMSl9IHZvbiA5LiBTeW1ib2xpc2NoZSBQaGFzZTogJHtwaGFzZS5uYW1lfS4gS2VpbmUgZWNodGUgUHJvZ25vc2UuYCwKICAgICk7CiAgICAkJCgiLmNoYXB0ZXIiKS5mb3JFYWNoKChidXR0b24pID0+CiAgICAgIGJ1dHRvbi5zZXRBdHRyaWJ1dGUoCiAgICAgICAgImFyaWEtcHJlc3NlZCIsCiAgICAgICAgU3RyaW5nKE51bWJlcihidXR0b24uZGF0YXNldC5vZmZzZXQpID09PSBzZWxlY3RlZCksCiAgICAgICksCiAgICApOwogICAgc2hhcmVUZXh0ID0gYCR7cGVvcGxlWzBdLm5hbWV9ICYgJHtwZW9wbGVbMV0ubmFtZX0gwrcgJHttb250aExhYmVsKG1vbnRoKX1cbiR7cGhhc2UuaWNvbn0gJHtwaGFzZS5uYW1lfTogJHt0aXRsZX1cbiR7cGhhc2VbcmVsYXRpb25zaGlwXX1cblVuc2VyIGtvc21pc2NoZXIgQXVmdHJhZzogJHtwaGFzZS50aXB9XG5FaW4gc3BpZWxlcmlzY2hlcyBPcmFrZWwsIGtlaW5lIGVjaHRlIFZvcmhlcnNhZ2UuXG4ke2xvY2F0aW9uLmhyZWYuc3BsaXQoIiMiKVswXX1gOwogICAgc2V0KCIjc2hhcmUtc3RhdHVzIiwgIiIpOwogICAgY29uc3QgcHJldmlvdXNDb3B5ID0gJCgiI3NoYXJlLWNvcHkiKTsKICAgIGlmIChwcmV2aW91c0NvcHkpIHByZXZpb3VzQ29weS5yZW1vdmUoKTsKICB9CiAgY29uc3QgJCQgPSAoc2VsZWN0b3IpID0+IEFycmF5LmZyb20oZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChzZWxlY3RvcikpOwogIGZ1bmN0aW9uIHJlbmRlckNoYXB0ZXJzKCkgewogICAgY29uc3QgbGlzdCA9ICQoIiNjaGFwdGVyLWxpc3QiKTsKICAgIGxpc3QucmVwbGFjZUNoaWxkcmVuKCk7CiAgICBmb3IgKGxldCB5ZWFyID0gMDsgeWVhciA8IGhvcml6b247IHllYXIrKykgewogICAgICAvLyBQaWNrIHRoZSBzdHJvbmdlc3QgY2hhbmdlIHdpdGhpbiBlYWNoIDEyLW1vbnRoIGNoYXB0ZXI7IHRpZXMgcHJlZmVyIGl0cyBtaWRwb2ludC4KICAgICAgY29uc3QgY2FuZGlkYXRlcyA9IEFycmF5LmZyb20oeyBsZW5ndGg6IDEyIH0sIChfLCBtKSA9PiB5ZWFyICogMTIgKyBtKTsKICAgICAgY29uc3Qgb2Zmc2V0ID0gY2FuZGlkYXRlcy5yZWR1Y2UoCiAgICAgICAgKGJlc3QsIGN1cnJlbnQpID0+IHsKICAgICAgICAgIGNvbnN0IHNjb3JlID0gKG4pID0+IHsKICAgICAgICAgICAgY29uc3QgciA9IHJlYWRpbmdBdChwZW9wbGUsIHN0YXJ0TW9udGggKyBuKSwKICAgICAgICAgICAgICBwcmV2aW91cyA9IHJlYWRpbmdBdChwZW9wbGUsIHN0YXJ0TW9udGggKyBNYXRoLm1heCgwLCBuIC0gMSkpOwogICAgICAgICAgICByZXR1cm4gKAogICAgICAgICAgICAgIE1hdGguYWJzKHIuYSAtIHByZXZpb3VzLmEpICsKICAgICAgICAgICAgICBNYXRoLmFicyhyLmIgLSBwcmV2aW91cy5iKSArCiAgICAgICAgICAgICAgKHIucGhhc2UuaWQgIT09IHByZXZpb3VzLnBoYXNlLmlkID8gMSA6IDApIC0KICAgICAgICAgICAgICBNYXRoLmFicygobiAlIDEyKSAtIDYpICogMC4wMDEKICAgICAgICAgICAgKTsKICAgICAgICAgIH07CiAgICAgICAgICByZXR1cm4gc2NvcmUoY3VycmVudCkgPiBzY29yZShiZXN0KSA/IGN1cnJlbnQgOiBiZXN0OwogICAgICAgIH0sCiAgICAgICAgeWVhciAqIDEyICsgNiwKICAgICAgKTsKICAgICAgY29uc3QgeyBwaGFzZSB9ID0gcmVhZGluZ0F0KHBlb3BsZSwgc3RhcnRNb250aCArIG9mZnNldCk7CiAgICAgIGNvbnN0IGJ1dHRvbiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImJ1dHRvbiIpOwogICAgICBidXR0b24uY2xhc3NOYW1lID0gImNoYXB0ZXIiOwogICAgICBidXR0b24udHlwZSA9ICJidXR0b24iOwogICAgICBidXR0b24uZGF0YXNldC5vZmZzZXQgPSBTdHJpbmcob2Zmc2V0KTsKICAgICAgYnV0dG9uLnNldEF0dHJpYnV0ZSgiYXJpYS1wcmVzc2VkIiwgU3RyaW5nKG9mZnNldCA9PT0gc2VsZWN0ZWQpKTsKICAgICAgY29uc3QgbWV0YSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNwYW4iKTsKICAgICAgbWV0YS5jbGFzc05hbWUgPSAiY2hhcHRlci15ZWFyIjsKICAgICAgbWV0YS5hcHBlbmQoCiAgICAgICAgZG9jdW1lbnQuY3JlYXRlVGV4dE5vZGUoCiAgICAgICAgICBgJHttb250aExhYmVsKHN0YXJ0TW9udGggKyB5ZWFyICogMTIpfSDigJMgJHttb250aExhYmVsKHN0YXJ0TW9udGggKyB5ZWFyICogMTIgKyAxMSl9YCwKICAgICAgICApLAogICAgICApOwogICAgICBjb25zdCBpY29uID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic3BhbiIpOwogICAgICBpY29uLnRleHRDb250ZW50ID0gcGhhc2UuaWNvbjsKICAgICAgbWV0YS5hcHBlbmQoaWNvbik7CiAgICAgIGNvbnN0IHRpdGxlID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiaDMiKTsKICAgICAgdGl0bGUudGV4dENvbnRlbnQgPSBwaGFzZVRpdGxlKHBoYXNlLCBzdGFydE1vbnRoICsgb2Zmc2V0KTsKICAgICAgY29uc3QgZGVzY3JpcHRpb24gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJwIik7CiAgICAgIGRlc2NyaXB0aW9uLnRleHRDb250ZW50ID0gcGhhc2Uuc2hvcnQ7CiAgICAgIGNvbnN0IHRhZyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNwYW4iKTsKICAgICAgdGFnLmNsYXNzTmFtZSA9ICJwaGFzZS10YWciOwogICAgICB0YWcudGV4dENvbnRlbnQgPSBgJHtwaGFzZS5uYW1lfSDCtyBNb21lbnQgaW0gJHttb250aExhYmVsKHN0YXJ0TW9udGggKyBvZmZzZXQpfSBhbnNlaGVuYDsKICAgICAgYnV0dG9uLmFwcGVuZChtZXRhLCB0aXRsZSwgZGVzY3JpcHRpb24sIHRhZyk7CiAgICAgIGJ1dHRvbi5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsICgpID0+IHsKICAgICAgICBzZWxlY3RlZCA9IG9mZnNldDsKICAgICAgICBzbGlkZXIudmFsdWUgPSBTdHJpbmcob2Zmc2V0KTsKICAgICAgICB1cGRhdGVNb21lbnQoKTsKICAgICAgICAkKCIjbW9tZW50Iikuc2Nyb2xsSW50b1ZpZXcoewogICAgICAgICAgYmVoYXZpb3I6IG1hdGNoTWVkaWEoIihwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiByZWR1Y2UpIikubWF0Y2hlcwogICAgICAgICAgICA/ICJpbnN0YW50IgogICAgICAgICAgICA6ICJzbW9vdGgiLAogICAgICAgICAgYmxvY2s6ICJjZW50ZXIiLAogICAgICAgIH0pOwogICAgICB9KTsKICAgICAgbGlzdC5hcHBlbmQoYnV0dG9uKTsKICAgIH0KICB9CiAgZnVuY3Rpb24gcmVuZGVyKCkgewogICAgc2VsZWN0ZWQgPSAwOwogICAgc2xpZGVyLnZhbHVlID0gIjAiOwogICAgc2xpZGVyLm1heCA9IFN0cmluZyhob3Jpem9uICogMTIpOwogICAgc2V0KCIjbGVnZW5kLW9uZSIsIHBlb3BsZVswXS5uYW1lKTsKICAgIHNldCgiI2xlZ2VuZC10d28iLCBwZW9wbGVbMV0ubmFtZSk7CiAgICBzZXQoIiN6b2RpYWMtcGFpciIsIGAke3pvZGlhYyhwZW9wbGVbMF0pfSB0cmlmZnQgJHt6b2RpYWMocGVvcGxlWzFdKX1gKTsKICAgIGNvbnN0IG5hbWVzID0gYCR7cGVvcGxlWzBdLm5hbWV9ICYgJHtwZW9wbGVbMV0ubmFtZX1gOwogICAgY29uc3Qgc2FtcGxlcyA9IEFycmF5LmZyb20oeyBsZW5ndGg6IGhvcml6b24gKiAxMiB9LCAoXywgaSkgPT4KICAgICAgcmVhZGluZ0F0KHBlb3BsZSwgc3RhcnRNb250aCArIGkpLAogICAgKTsKICAgIGNvbnN0IHJlc29uYW5jZSA9IE1hdGgucm91bmQoCiAgICAgIChzYW1wbGVzLmZpbHRlcigoeyBhLCBiIH0pID0+IE1hdGguYWJzKGEgLSBiKSA8PSAyKS5sZW5ndGggLwogICAgICAgIHNhbXBsZXMubGVuZ3RoKSAqCiAgICAgICAgMTAwLAogICAgKTsKICAgIHNldCgiI3Jlc29uYW5jZS12YWx1ZSIsIHJlc29uYW5jZSArICIlIik7CiAgICBzZXQoCiAgICAgICIjcmVzdWx0cy10aXRsZSIsCiAgICAgIHJlc29uYW5jZSA+PSA2MAogICAgICAgID8gIkVpbiBXaXIgbWl0IHZlcnRyYXV0ZXIgV2VsbGVubMOkbmdlLiIKICAgICAgICA6IHJlc29uYW5jZSA+PSAzMAogICAgICAgICAgPyAiRWluIGJpc3NjaGVuIENoYW9zLiBaaWVtbGljaCB2aWVsIFBvdGVuemlhbC4iCiAgICAgICAgICA6ICJad2VpIGVpZ2VuZSBXZWx0ZW4uIEVpbmUgc3Bhbm5lbmRlIFVtbGF1ZmJhaG4uIiwKICAgICk7CiAgICBzZXQoCiAgICAgICIjcmVzdWx0LXN1bW1hcnkiLAogICAgICBgJHtuYW1lc306ICR7cmVsYXRpb25zaGlwID09PSAicm9tYW5jZSIgPyAiRXVyZSBMaWViZXNnZXNjaGljaHRlIiA6ICJFdXJlIEZyZXVuZHNjaGFmdCJ9ICR7cmVzb25hbmNlID49IDYwID8gImZpbmRldCBpbSBPcmFrZWwgb2Z0IGRlbnNlbGJlbiBUYWt0LiBEYXMgaGVpw590IG5pY2h0LCBkYXNzIGlociBpbW1lciBkYXNzZWxiZSB3b2xsZW4gbcO8c3N0LiIgOiByZXNvbmFuY2UgPj0gMzAgPyAibGVidCBpbSBPcmFrZWwgdm9tIFdlY2hzZWwgendpc2NoZW4gTsOkaGUgdW5kIGVpZ2VuZW4gV2VnZW4uIExhbmd3ZWlsaWcgd2lyZCBlcyBhdWYgZXVyZW4gS3VydmVuIGplZGVuZmFsbHMgbmljaHQuIiA6ICJicmluZ3QgaW0gT3Jha2VsIHNlaHIgdW50ZXJzY2hpZWRsaWNoZSBSaHl0aG1lbiB6dXNhbW1lbi4gRGVyIHNwYW5uZW5kc3RlIFRlaWw/IFp1IGVudGRlY2tlbiwgd2FzIGlociB2b25laW5hbmRlciBsZXJuZW4ga8O2bm50LiJ9YCwKICAgICk7CiAgICBzZXQoCiAgICAgICIjY2hhcnQtcmFuZ2UiLAogICAgICBgJHttb250aExhYmVsKHN0YXJ0TW9udGgpfSDigJMgJHttb250aExhYmVsKHN0YXJ0TW9udGggKyBob3Jpem9uICogMTIpfWAsCiAgICApOwogICAgJCgiI2V4YW1wbGUtYmFkZ2UiKS5oaWRkZW4gPSAhZXhhbXBsZTsKICAgIHNldCgKICAgICAgIiNyZXN1bHQtbGFiZWwiLAogICAgICBleGFtcGxlCiAgICAgICAgPyAiU08gS8OWTk5URSBFVVJFIEdFU0NISUNIVEUgQVVTU0VIRU4iCiAgICAgICAgOiAiRVVSRSBQRVJTw5ZOTElDSEUgS09OU1RFTExBVElPTiIsCiAgICApOwogICAgYnVpbGRDaGFydCgpOwogICAgcmVuZGVyQ2hhcHRlcnMoKTsKICAgIHVwZGF0ZU1vbWVudCgpOwogIH0KICBmb3JtLmFkZEV2ZW50TGlzdGVuZXIoInN1Ym1pdCIsIChldmVudCkgPT4gewogICAgZXZlbnQucHJldmVudERlZmF1bHQoKTsKICAgICQkKCIjYmlydGgtZm9ybSBpbnB1dFt0eXBlPWRhdGVdIikuZm9yRWFjaCgoaW5wdXQpID0+CiAgICAgIGlucHV0LnNldEN1c3RvbVZhbGlkaXR5KCIiKSwKICAgICk7CiAgICBpZiAoIWZvcm0ucmVwb3J0VmFsaWRpdHkoKSkgcmV0dXJuOwogICAgY29uc3QgZGF0YSA9IG5ldyBGb3JtRGF0YShmb3JtKSwKICAgICAgcGFyc2VkID0gW107CiAgICBmb3IgKGNvbnN0IHN1ZmZpeCBvZiBbIk9uZSIsICJUd28iXSkgewogICAgICBjb25zdCBpbnB1dCA9ICQoc3VmZml4ID09PSAiT25lIiA/ICIjZGF0ZS1vbmUiIDogIiNkYXRlLXR3byIpOwogICAgICB0cnkgewogICAgICAgIGNvbnN0IHBlcnNvbiA9IG1ha2VQZXJzb24oCiAgICAgICAgICBTdHJpbmcoZGF0YS5nZXQoIm5hbWUiICsgc3VmZml4KSB8fCAiIikgfHwKICAgICAgICAgICAgKHN1ZmZpeCA9PT0gIk9uZSIgPyAiRHUiIDogIkRlaW4gR2VnZW7DvGJlciIpLAogICAgICAgICAgU3RyaW5nKGRhdGEuZ2V0KCJkYXRlIiArIHN1ZmZpeCkpLAogICAgICAgICk7CiAgICAgICAgaWYgKGlucHV0LnZhbHVlID4gbG9jYWxJU08pCiAgICAgICAgICB0aHJvdyBuZXcgRXJyb3IoIkRlciBHZWJ1cnRzdGFnIGRhcmYgbmljaHQgaW4gZGVyIFp1a3VuZnQgbGllZ2VuLiIpOwogICAgICAgIGlmICghcGVyc29uLm5hbWUpCiAgICAgICAgICBwZXJzb24ubmFtZSA9IHN1ZmZpeCA9PT0gIk9uZSIgPyAiRHUiIDogIkRlaW4gR2VnZW7DvGJlciI7CiAgICAgICAgcGFyc2VkLnB1c2gocGVyc29uKTsKICAgICAgfSBjYXRjaCAoZXJyb3IpIHsKICAgICAgICBpbnB1dC5zZXRDdXN0b21WYWxpZGl0eShlcnJvci5tZXNzYWdlKTsKICAgICAgICBpbnB1dC5yZXBvcnRWYWxpZGl0eSgpOwogICAgICAgIHJldHVybjsKICAgICAgfQogICAgfQogICAgcGVvcGxlID0gcGFyc2VkOwogICAgaG9yaXpvbiA9IE51bWJlcihkYXRhLmdldCgiaG9yaXpvbiIpKTsKICAgIHJlbGF0aW9uc2hpcCA9IFN0cmluZyhkYXRhLmdldCgicmVsYXRpb25zaGlwIikpOwogICAgZXhhbXBsZSA9IGZhbHNlOwogICAgcmVuZGVyKCk7CiAgICAkKCIjcmVzdWx0cy10aXRsZSIpLnNldEF0dHJpYnV0ZSgidGFiaW5kZXgiLCAiLTEiKTsKICAgICQoIiNyZXN1bHRzLXRpdGxlIikuZm9jdXMoeyBwcmV2ZW50U2Nyb2xsOiB0cnVlIH0pOwogICAgJCgiI3Jlc3VsdHMiKS5zY3JvbGxJbnRvVmlldyh7CiAgICAgIGJlaGF2aW9yOiBtYXRjaE1lZGlhKCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSIpLm1hdGNoZXMKICAgICAgICA/ICJpbnN0YW50IgogICAgICAgIDogInNtb290aCIsCiAgICAgIGJsb2NrOiAic3RhcnQiLAogICAgfSk7CiAgfSk7CiAgJCQoIiNiaXJ0aC1mb3JtIGlucHV0W3R5cGU9ZGF0ZV0iKS5mb3JFYWNoKChpbnB1dCkgPT4KICAgIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoImlucHV0IiwgKCkgPT4gaW5wdXQuc2V0Q3VzdG9tVmFsaWRpdHkoIiIpKSwKICApOwogIHNsaWRlci5hZGRFdmVudExpc3RlbmVyKCJpbnB1dCIsICgpID0+IHsKICAgIHNlbGVjdGVkID0gTnVtYmVyKHNsaWRlci52YWx1ZSk7CiAgICB1cGRhdGVNb21lbnQoKTsKICB9KTsKICAkKCIjc2hhcmUtYnV0dG9uIikuYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCBhc3luYyAoKSA9PiB7CiAgICB0cnkgewogICAgICBpZiAobmF2aWdhdG9yLnNoYXJlKSB7CiAgICAgICAgYXdhaXQgbmF2aWdhdG9yLnNoYXJlKHsKICAgICAgICAgIHRpdGxlOiAiVW5zZXIgU3Rlcm5lbm1vbWVudCDCtyBUd28gTGl2ZXMsIE9uZSBTa3kiLAogICAgICAgICAgdGV4dDogc2hhcmVUZXh0LAogICAgICAgIH0pOwogICAgICAgIHNldCgiI3NoYXJlLXN0YXR1cyIsICJTdGVybmVubW9tZW50IGdldGVpbHQuIik7CiAgICAgIH0gZWxzZSBpZiAobmF2aWdhdG9yLmNsaXBib2FyZCAmJiB3aW5kb3cuaXNTZWN1cmVDb250ZXh0KSB7CiAgICAgICAgYXdhaXQgbmF2aWdhdG9yLmNsaXBib2FyZC53cml0ZVRleHQoc2hhcmVUZXh0KTsKICAgICAgICBzZXQoIiNzaGFyZS1zdGF0dXMiLCAiS29waWVydCEgQmVyZWl0IGbDvHIgZXVyZW4gQ2hhdC4iKTsKICAgICAgfSBlbHNlIHsKICAgICAgICBzaG93Q29weUZhbGxiYWNrKCk7CiAgICAgIH0KICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgIGlmIChlcnJvci5uYW1lICE9PSAiQWJvcnRFcnJvciIpIHNob3dDb3B5RmFsbGJhY2soKTsKICAgIH0KICB9KTsKICBmdW5jdGlvbiBzaG93Q29weUZhbGxiYWNrKCkgewogICAgbGV0IGNvcHkgPSAkKCIjc2hhcmUtY29weSIpOwogICAgaWYgKCFjb3B5KSB7CiAgICAgIGNvcHkgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJ0ZXh0YXJlYSIpOwogICAgICBjb3B5LmlkID0gInNoYXJlLWNvcHkiOwogICAgICBjb3B5LnNldEF0dHJpYnV0ZSgiYXJpYS1sYWJlbCIsICJTdGVybmVubW9tZW50IHp1bSBtYW51ZWxsZW4gS29waWVyZW4iKTsKICAgICAgY29weS5zdHlsZS5jc3NUZXh0ID0KICAgICAgICAid2lkdGg6MTAwJTttaW4taGVpZ2h0OjE4MHB4O21hcmdpbi10b3A6MTJweDtiYWNrZ3JvdW5kOiMxOTE5MjU7Y29sb3I6I2YzZWRlNjtwYWRkaW5nOjEycHg7Ym9yZGVyOjFweCBzb2xpZCAjZjFiYzliO2JvcmRlci1yYWRpdXM6NnB4IjsKICAgICAgJCgiLnJlc3VsdC1hY3Rpb25zIikuYXBwZW5kKGNvcHkpOwogICAgfQogICAgY29weS52YWx1ZSA9IHNoYXJlVGV4dDsKICAgIGNvcHkuZm9jdXMoKTsKICAgIGNvcHkuc2VsZWN0KCk7CiAgICBzZXQoIiNzaGFyZS1zdGF0dXMiLCAiVGV4dCBtYXJraWVyZW4gdW5kIGtvcGllcmVuLiIpOwogIH0KICBwaGFzZXMuZm9yRWFjaCgocGhhc2UpID0+IHsKICAgIGNvbnN0IGl0ZW0gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJkaXYiKTsKICAgIGl0ZW0uY2xhc3NOYW1lID0gInBoYXNlLWl0ZW0iOwogICAgY29uc3QgaWNvbiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNwYW4iKTsKICAgIGljb24uc2V0QXR0cmlidXRlKCJhcmlhLWhpZGRlbiIsICJ0cnVlIik7CiAgICBpY29uLnRleHRDb250ZW50ID0gcGhhc2UuaWNvbjsKICAgIGNvbnN0IHRpdGxlID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiaDMiKTsKICAgIHRpdGxlLnRleHRDb250ZW50ID0gcGhhc2UubmFtZTsKICAgIGNvbnN0IGNvcHkgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJwIik7CiAgICBjb3B5LnRleHRDb250ZW50ID0gcGhhc2Uuc2hvcnQ7CiAgICBpdGVtLmFwcGVuZChpY29uLCB0aXRsZSwgY29weSk7CiAgICAkKCIjcGhhc2UtZ3VpZGUiKS5hcHBlbmQoaXRlbSk7CiAgfSk7CiAgcGVvcGxlID0gW21ha2VQZXJzb24oIkFsZXgiLCAiMTk5OC0wNC0xMSIpLCBtYWtlUGVyc29uKCJTYW0iLCAiMjAwMy0wNi0wNiIpXTsKICByZW5kZXIoKTsKfSkodHlwZW9mIHdpbmRvdyAhPT0gInVuZGVmaW5lZCIgPyB3aW5kb3cgOiBnbG9iYWxUaGlzKTsK"></script>
-  </head>
-  <body>
-    <a class="skip" href="#birth-form">Direkt zum Orakel</a>
-    <header class="navigation shell">
-      <a class="brand" href="#"
-        ><span class="brand-symbol">✳</span> two lives<span class="brand-small"
-          >ONE SKY</span
-        ></a
-      >
-      <nav aria-label="Hauptnavigation">
-        <a href="#how">Die Idee dahinter</a
-        ><a class="nav-cta" href="#birth-form">Eure Sterne lesen ✧</a>
-      </nav>
-    </header>
-    <noscript
-      ><p class="shell">
-        Für das interaktive Orakel brauchst du JavaScript. Aktiviere es im
-        Browser, um eure Geburtstage auszuwerten.
-      </p></noscript
-    >
-    <main>
-      <section class="hero shell">
-        <div class="hero-copy">
-          <p class="eyebrow">FÜR DIE MENSCHEN, DIE DIR ETWAS BEDEUTEN</p>
-          <h1>
-            Zufall, dass ihr<br />euch gefunden habt?<br /><em
-              >Fragen wir die Sterne.</em
-            >
-          </h1>
-          <p class="hero-description">
-            Große Gefühle. Kleine Dramen. Und vielleicht euer bestes Kapitel.
-            Entdeckt, welche Geschichte eure Geburtstage erzählen.
-          </p>
-          <a class="button primary" href="#birth-form"
-            >Unsere Geschichte entdecken ✧</a
-          >
-          <p class="micro">
-            Für Verliebte, beste Freunde und „es ist kompliziert“.
-          </p>
-        </div>
-        <div class="sky-art" aria-hidden="true">
-          <svg viewBox="0 0 520 520">
-            <defs>
-              <radialGradient id="glow">
-                <stop stop-color="#eeb79a" stop-opacity=".2" />
-                <stop offset="1" stop-color="#eeb79a" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="planet" x2="1" y2="1">
-                <stop stop-color="#ffd4ac" />
-                <stop offset=".48" stop-color="#d09a88" />
-                <stop offset="1" stop-color="#65536c" />
-              </linearGradient>
-              <linearGradient id="moon">
-                <stop stop-color="#d4dfcd" />
-                <stop offset="1" stop-color="#82988e" />
-              </linearGradient>
-            </defs>
-            <circle cx="260" cy="260" r="245" fill="url(#glow)" />
-            <g fill="none" stroke="#a69aa9" stroke-width=".7" opacity=".35">
-              <circle cx="260" cy="260" r="202" />
-              <circle cx="260" cy="260" r="155" />
-              <ellipse
-                cx="260"
-                cy="260"
-                rx="235"
-                ry="88"
-                transform="rotate(-35 260 260)"
-              />
-              <path d="M260 34V486M34 260H486" stroke-dasharray="2 10" />
-            </g>
-            <circle cx="288" cy="236" r="66" fill="url(#planet)" />
-            <ellipse
-              cx="288"
-              cy="236"
-              rx="96"
-              ry="20"
-              fill="none"
-              stroke="#e9b797"
-              stroke-width="2"
-              transform="rotate(-35 288 236)"
-              opacity=".65"
-            />
-            <circle cx="155" cy="337" r="33" fill="url(#moon)" />
-            <path
-              d="M157 305a33 33 0 0 0 17 60 33 33 0 0 1-17-60"
-              fill="#f2e6ce"
-              opacity=".35"
-            />
-            <g fill="#f7d2ae">
-              <path d="m129 137 3 10 10 3-10 3-3 10-3-10-10-3 10-3z" />
-              <path d="m396 325 3 10 10 3-10 3-3 10-3-10-10-3 10-3z" />
-              <circle cx="355" cy="88" r="3" />
-              <circle cx="80" cy="280" r="2" />
-              <circle cx="294" cy="440" r="2" />
-              <circle cx="437" cy="192" r="2" />
-              <circle cx="213" cy="105" r="1.5" />
-            </g>
-            <path
-              d="m129 150 84-45 142-17 82 104-41 146-102 102-139-103-75-57z"
-              stroke="#e9b797"
-              stroke-width=".6"
-              fill="none"
-              opacity=".25"
-            />
-            <text
-              x="260"
-              y="478"
-              text-anchor="middle"
-              fill="#cbb9ad"
-              font-size="11"
-              letter-spacing="4"
-            >
-              TWO LIVES · ONE SKY
-            </text></svg
-          ><span class="orbit-label label-one">euer ganz eigenes Universum</span
-          ><span class="orbit-label label-two"
-            >ein bisschen Magie darf sein.</span
-          >
-        </div>
-      </section>
-      <div class="promise-strip">
-        <div class="shell">
-          <span>✧ Zwei Geburtstage genügen</span
-          ><span>✧ Kein Login. Keine Speicherung eurer Eingaben.</span
-          ><span>✧ Mit Augenzwinkern, immer.</span>
-        </div>
-      </div>
-      <section class="experience shell" aria-labelledby="experience-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">EIN KLEINER BLICK INS WAS-WÄRE-WENN</p>
-            <h2 id="experience-title">Was ist eure <em>Konstellation?</em></h2>
-          </div>
-          <p>Nicht in Stein gemeißelt.<br />Aber ein guter Gesprächsanfang.</p>
-        </div>
-        <div class="workspace">
-          <form id="birth-form" class="birth-form">
-            <div class="form-title">
-              <span>✧</span>
-              <h3>Hier beginnt eure Geschichte</h3>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gen Z Digital Experience - Bold, Interactive, Unapologetic">
+    <title>VibeCheck | Gen Z Digital Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="logo" aria-label="Home">
+                <span class="logo-text">Vibe<span class="logo-accent">Check</span></span>
+                <span class="logo-tag">β</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#cycles" class="nav-link">Life Cycles</a>
+                <a href="#culture" class="nav-link">Voice Check</a>
+                <a href="#squad" class="nav-link">Squad</a>
             </div>
-            <fieldset class="relationship">
-              <legend>Was verbindet euch?</legend>
-              <label
-                ><input
-                  type="radio"
-                  name="relationship"
-                  value="romance"
-                  checked
-                /><span>♡ Liebe & Dating</span></label
-              ><label
-                ><input
-                  type="radio"
-                  name="relationship"
-                  value="friendship"
-                /><span>☀ Freundschaft</span></label
-              >
-            </fieldset>
-            <div class="person-input">
-              <p class="person-label">
-                <i class="peach"></i>DEIN TEIL DES HIMMELS
-              </p>
-              <label for="name-one">Dein Name <span>(optional)</span></label
-              ><input
-                id="name-one"
-                name="nameOne"
-                placeholder="z. B. Alex"
-                maxlength="30"
-                autocomplete="off"
-              /><label for="date-one">Dein Geburtstag</label
-              ><input
-                id="date-one"
-                name="dateOne"
-                type="date"
-                min="1900-01-01"
-                required
-              />
-            </div>
-            <div class="person-input">
-              <p class="person-label">
-                <i class="sage"></i>DIE ANDERE HÄLFTE DER GESCHICHTE
-              </p>
-              <label for="name-two">Name <span>(optional)</span></label
-              ><input
-                id="name-two"
-                name="nameTwo"
-                placeholder="z. B. Sam"
-                maxlength="30"
-                autocomplete="off"
-              /><label for="date-two">Geburtstag</label
-              ><input
-                id="date-two"
-                name="dateTwo"
-                type="date"
-                min="1900-01-01"
-                required
-              />
-            </div>
-            <label for="horizon">Wie weit schauen wir voraus?</label
-            ><select id="horizon" name="horizon">
-              <option value="3">Die nächsten 3 Jahre</option>
-              <option value="5" selected>Die nächsten 5 Jahre</option>
-              <option value="10">Die nächsten 10 Jahre</option></select
-            ><button class="button primary reveal" type="submit">
-              Unsere Sterne lesen ✧
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
             </button>
-            <p class="form-note">
-              Eure Eingaben bleiben in diesem Browser.<br />Ein spielerisches
-              Orakel, keine echte Prognose.
-            </p>
-          </form>
-          <div class="results" id="results" aria-labelledby="results-title">
-            <div class="result-top">
-              <span class="eyebrow" id="result-label"
-                >SO KÖNNTE EURE GESCHICHTE AUSSEHEN</span
-              ><span class="example-badge" id="example-badge"
-                >Beispiel mit Alex & Sam</span
-              >
-            </div>
-            <div class="reading-intro">
-              <div>
-                <p id="zodiac-pair" class="zodiac-pair"></p>
-                <h3 id="results-title"></h3>
-                <p id="result-summary"></p>
-              </div>
-              <div class="resonance">
-                <span id="resonance-value"></span
-                ><span>Spielerischer<br />Gleichklang</span>
-              </div>
-            </div>
-            <div class="chart-heading">
-              <h4>Eure Kurven. Eure nächsten Kapitel.</h4>
-              <span id="chart-range"></span>
-            </div>
-            <div class="legend">
-              <span><i class="peach"></i><span id="legend-one">Alex</span></span
-              ><span><i class="sage"></i><span id="legend-two">Sam</span></span
-              ><span class="legend-help">Symbolische Energie · 0–9</span>
-            </div>
-            <svg
-              id="life-chart"
-              viewBox="0 0 760 250"
-              role="img"
-              aria-labelledby="chart-title chart-description"
-            >
-              <title id="chart-title">Eure symbolischen Zukunftskurven</title>
-              <desc id="chart-description">
-                Wähle unten einen Monat, um seine spielerische Deutung zu lesen.
-              </desc></svg
-            ><label class="slider-label" for="time-slider"
-              >Reise durch eure Zukunft
-              <strong id="selected-month"></strong></label
-            ><input
-              id="time-slider"
-              class="time-slider"
-              type="range"
-              min="0"
-              value="0"
-              step="1"
-            />
-            <p class="slider-hint">
-              Verschiebe den Sternenmoment und entdecke, was sich verändert.
-            </p>
-            <div class="moment" id="moment">
-              <span
-                class="moment-icon"
-                id="moment-icon"
-                aria-hidden="true"
-              ></span>
-              <div>
-                <span class="eyebrow" id="moment-phase"></span>
-                <h4 id="moment-title"></h4>
-                <p id="moment-text"></p>
-                <p id="moment-dynamics" class="moment-dynamics"></p>
-                <p class="cosmic-tip" id="moment-tip"></p>
-              </div>
-            </div>
-            <div class="result-actions">
-              <button class="text-button" id="share-button" type="button">
-                ✧ Unseren Sternenmoment teilen</button
-              ><span id="share-status" role="status"></span>
-            </div>
-            <p class="disclaimer">
-              Geburtstage verraten keine Beziehungszukunft. Die Kurven und Texte
-              sind symbolische Unterhaltung, inspiriert von Numerologie und
-              Sternzeichen. Eure Entscheidungen schreiben die echte Geschichte.
-            </p>
-          </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-      </section>
-      <section class="chapters shell" aria-labelledby="chapters-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">DAS NÄCHSTE KAPITEL WARTET SCHON</p>
-            <h2 id="chapters-title">
-              Nicht nur eine Kurve.<br /><em>Eine Geschichte für euch.</em>
-            </h2>
-          </div>
-          <p>
-            Wählt ein Jahr. Entdeckt eure Dynamik.<br />Nehmt den Gesprächsstoff
-            mit.
-          </p>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-bg">
+            <canvas class="hero-canvas" id="heroCanvas"></canvas>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="grid-overlay"></div>
         </div>
-        <div class="chapter-list" id="chapter-list"></div>
-      </section>
-      <section class="phase-section shell" aria-labelledby="phases-title">
-        <p class="eyebrow">SECHS STIMMUNGEN. TAUSEND MÖGLICHKEITEN.</p>
-        <h2 id="phases-title">Auch das schönste Wir <em>hat Phasen.</em></h2>
-        <div id="phase-guide" class="phase-guide"></div>
-      </section>
-      <section class="how shell" id="how">
-        <div>
-          <p class="eyebrow">EIN ORAKEL MIT BODENHAFTUNG</p>
-          <h2>Ein bisschen Sternenstaub.<br /><em>Ganz viel ihr.</em></h2>
-          <p>
-            Die Idee: Geburtstage werden zu Kurven, Kurven werden zu kleinen
-            Geschichten. Für eure Liebe, eure Freundschaft und eure nächste „Das
-            sind so wir!“-Nachricht. Ein spielerischer Blick auf das, was euch
-            verbindet.
-          </p>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span>LIFE CYCLES</span>
+                <span class="badge-dot" aria-hidden="true"></span>
+            </div>
+            <h1 class="hero-title" aria-label="Two Lives One Shared Rhythm">
+                <span class="title-line" data-text="TWO LIVES">TWO LIVES</span>
+                <span class="title-line" data-text="ONE SHARED RHYTHM">ONE SHARED RHYTHM</span>
+                <span class="title-line title-accent" data-text="⚡ FIND YOUR VIBE ⚡">⚡ FIND YOUR VIBE ⚡</span>
+            </h1>
+            <p class="hero-subtitle">
+                Map your daily energy. Compare your voice patterns. <span class="highlight">Find the rhythm between.</span>
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" id="enterBtn">
+                    <span class="btn-text">GENERATE YOURS</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <button class="btn btn-secondary" id="watchBtn">
+                    <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21"></polygon>
+                    </svg>
+                    <span>HOW IT WORKS</span>
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="6">0</span>
+                    <span class="stat-label">ENERGY PHASES</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="9">0</span>
+                    <span class="stat-label">MAX ENERGY</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="100">0</span>
+                    <span class="stat-label">YEARS MAPPED</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="2">0</span>
+                    <span class="stat-label">BIRTHDAYS NEEDED</span>
+                </div>
+            </div>
         </div>
-        <div class="faq">
-          <details>
-            <summary>Was steckt in unseren Kurven?</summary>
-            <p>
-              Tag und Monat werden zu einer Zahl verbunden und mit dem
-              Geburtsjahr multipliziert. Die Ziffern bilden einen
-              wiederkehrenden symbolischen Jahresrhythmus; zwischen
-              Geburtstagsmonaten wird linear interpoliert. Die sechs Phasen
-              beschreiben Nähe, Energie und Veränderung beider Kurven. Das ist
-              eine kreative Spielregel, keine wissenschaftlich belegte Methode.
-            </p>
-          </details>
-          <details>
-            <summary>Ist das eine echte Vorhersage?</summary>
-            <p>
-              Nein. Das ist weder ein vollständiges astrologisches Horoskop noch
-              eine echte Prognose. Die Sternzeichen sind eine spielerische
-              Ergänzung. Ohne Geburtsort und Geburtszeit berechnen wir keine
-              astrologischen Häuser oder Aszendenten. Nimm mit, was dich zum
-              Lächeln oder Reden bringt.
-            </p>
-          </details>
-          <details>
-            <summary>Werden unsere Geburtstage gespeichert?</summary>
-            <p>
-              Diese Seite verarbeitet eure Eingaben ausschließlich im Browser.
-              Sie sendet sie nicht an einen Server und speichert sie weder in
-              Cookies noch im Browserspeicher. Beim Teilen werden nur Namen und
-              Deutungstext geteilt, keine Geburtstage. Der Hostinganbieter
-              verarbeitet beim Seitenaufruf gegebenenfalls technische
-              Zugriffsdaten.
-            </p>
-          </details>
+        <div class="scroll-indicator" id="scrollIndicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"></path>
+            </svg>
+            <span>SCROLL</span>
         </div>
-      </section>
-      <section class="closing shell">
-        <span aria-hidden="true">✧</span>
-        <h2>
-          Die Sterne liefern den Gesprächsstoff.<br /><em
-            >Ihr macht die Geschichte.</em
-          >
-        </h2>
-        <a href="#birth-form" class="button secondary"
-          >Noch eine Konstellation entdecken</a
-        >
-      </section>
+    </header>
+
+    <main>
+        <section class="section experience" id="experience" aria-labelledby="experienceTitle">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">01</span>
+                    <h2 id="experienceTitle" class="section-title">
+                        THE <span class="gradient-text">ALGORITHM</span>
+                    </h2>
+                    <p class="section-desc">Two playful models: daily birth-date cycles and voice-pattern comparisons.</p>
+                </header>
+                <div class="experience-grid">
+                    <article class="exp-card" data-tilt>
+                        <div class="exp-card-bg">
+                            <canvas class="card-canvas"></canvas>
+                        </div>
+                        <div class="exp-card-content">
+                            <span class="exp-tag">LIFE CYCLE MODEL</span>
+                            <h3>DATE → DAILY CURVE</h3>
+                            <p>A birth-date seed sets an annual baseline and three personal rhythms. Their combined value is calculated for each calendar day and plotted across your chosen timeline.</p>
+                            <div class="exp-tags">
+                                <span>Daily values</span>
+                                <span>Personal cycles</span>
+                                <span>Client-side</span>
+                            </div>
+                            <a class="exp-btn" href="#cycles">VIEW LIFE CYCLES</a>
+                        </div>
+                    </article>
+                    <article class="exp-card" data-tilt>
+                        <div class="exp-card-bg">
+                            <canvas class="card-canvas"></canvas>
+                        </div>
+                        <div class="exp-card-content">
+                            <span class="exp-tag">VOICE SIGNATURE</span>
+                            <h3>SOUND → CURVES</h3>
+                            <p>Both recordings become audio curves. We compare their changing volume envelopes and articulation patterns; matching sentence and length makes the comparison fairer.</p>
+                            <div class="exp-tags">
+                                <span>Two recordings</span>
+                                <span>Signal analysis</span>
+                                <span>Gender-neutral</span>
+                            </div>
+                            <a class="exp-btn" href="#culture">RECORD TWO VOICES</a>
+                        </div>
+                    </article>
+                    <article class="exp-card" data-tilt>
+                        <div class="exp-card-bg">
+                            <canvas class="card-canvas"></canvas>
+                        </div>
+                        <div class="exp-card-content">
+                            <span class="exp-tag">SIMILARITY SCORE</span>
+                            <h3>CURVES → MATCH</h3>
+                            <p>A normalized comparison turns both voice patterns into one playful score. It describes signal similarity—not personality, relationship success, or scientific compatibility.</p>
+                            <div class="exp-tags">
+                                <span>One score</span>
+                                <span>Same-sentence tip</span>
+                                <span>For fun</span>
+                            </div>
+                            <a class="exp-btn" href="#culture">TRY VOICE CHECK</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cycles" id="cycles" aria-labelledby="cyclesTitle">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">02</span>
+                    <h2 id="cyclesTitle" class="section-title">
+                        <span class="gradient-text">LIFE CYCLES</span>
+                    </h2>
+                    <p class="section-desc">Two birthdays. One algorithm. Daily-resolution energy curves.</p>
+                </header>
+                <div class="cycles-workspace">
+                    <div class="cycles-input-panel" id="cyclesInputPanel">
+                        <div class="cycles-form-header">
+                            <span class="cycles-icon">⚡</span>
+                            <h3>INPUT TWO DATES</h3>
+                        </div>
+                        <form class="cycles-form" id="cyclesForm">
+                            <div class="cycles-person">
+                                <label class="cycles-label" for="cycleDate1">
+                                    <span class="cycles-person-marker" style="--marker-color: var(--accent-primary)"></span>
+                                    PERSON A
+                                </label>
+                                <input type="date" id="cycleDate1" name="date1" required>
+                            </div>
+                            <div class="cycles-person">
+                                <label class="cycles-label" for="cycleDate2">
+                                    <span class="cycles-person-marker" style="--marker-color: var(--accent-secondary)"></span>
+                                    PERSON B
+                                </label>
+                                <input type="date" id="cycleDate2" name="date2" required>
+                            </div>
+                            <div class="cycles-options">
+                                <label class="cycles-range-label">
+                                    <span>TIMESPAN</span>
+                                    <select id="cycleRange" name="range">
+                                        <option value="90d">90 DAYS</option>
+                                        <option value="365d">365 DAYS</option>
+                                        <option value="3">3 YEARS</option>
+                                        <option value="5" selected>5 YEARS</option>
+                                        <option value="10">10 YEARS</option>
+                                        <option value="life">FROM BIRTH</option>
+                                    </select>
+                                </label>
+                                <label class="cycles-range-label">
+                                    <span>START FROM</span>
+                                    <select id="cycleStart" name="start">
+                                        <option value="now" selected>TODAY</option>
+                                        <option value="birth">BIRTH</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary cycles-submit" id="cyclesSubmit">
+                                <span>GENERATE</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+                                </svg>
+                            </button>
+                        </form>
+                        <p class="cycles-note">No storage. No tracking. Pure client-side math.</p>
+                    </div>
+                    <div class="cycles-visual-panel" id="cyclesVisualPanel" hidden>
+                        <div class="cycles-chart-header">
+                            <div class="cycles-legend">
+                                <div class="cycles-legend-item">
+                                    <span class="cycles-legend-dot" style="--dot-color: var(--accent-primary)"></span>
+                                    <span id="legendName1">PERSON A</span>
+                                </div>
+                                <div class="cycles-legend-item">
+                                    <span class="cycles-legend-dot" style="--dot-color: var(--accent-secondary)"></span>
+                                    <span id="legendName2">PERSON B</span>
+                                </div>
+                            </div>
+                            <div class="cycles-sync-score" id="cyclesSyncScore">
+                                <span class="cycles-sync-value" id="syncValue">--%</span>
+                                <span class="cycles-sync-label">SYNC</span>
+                            </div>
+                        </div>
+                        <div class="cycles-chart-wrapper">
+                            <canvas id="cyclesChart" class="cycles-chart" aria-label="Two life cycle energy curves"></canvas>
+                            <div class="cycles-chart-overlay" id="cyclesOverlay"></div>
+                        </div>
+                        <div class="cycles-slider-wrap">
+                            <input type="range" id="cyclesSlider" class="cycles-slider" min="0" max="0" value="0" step="1" aria-label="Scrub through timeline">
+                            <div class="cycles-slider-labels">
+                                <span id="sliderStart"></span>
+                                <span id="sliderCurrent" class="cycles-current-month"></span>
+                                <span id="sliderEnd"></span>
+                            </div>
+                        </div>
+                        <div class="cycles-moment" id="cyclesMoment">
+                            <div class="cycles-moment-main">
+                                <div class="cycles-moment-energy">
+                                    <div class="cycles-energy-bar">
+                                        <span class="cycles-energy-label" id="energyLabel1">PERSON A</span>
+                                        <div class="cycles-energy-track">
+                                            <div class="cycles-energy-fill" id="energyFill1" style="--fill-color: var(--accent-primary)"></div>
+                                        </div>
+                                        <span class="cycles-energy-value" id="energyValue1">--</span>
+                                    </div>
+                                    <div class="cycles-energy-bar">
+                                        <span class="cycles-energy-label" id="energyLabel2">PERSON B</span>
+                                        <div class="cycles-energy-track">
+                                            <div class="cycles-energy-fill" id="energyFill2" style="--fill-color: var(--accent-secondary)"></div>
+                                        </div>
+                                        <span class="cycles-energy-value" id="energyValue2">--</span>
+                                    </div>
+                                </div>
+                                <div class="cycles-moment-phase" id="cyclesPhase">
+                                    <span class="cycles-phase-icon" id="phaseIcon">⚡</span>
+                                    <span class="cycles-phase-name" id="phaseName">--</span>
+                                </div>
+                            </div>
+                            <p class="cycles-moment-desc" id="cyclesDesc">Select a point on the timeline.</p>
+                        </div>
+                        <div class="cycles-actions">
+                            <button class="btn btn-secondary" id="cyclesReset">NEW PAIR</button>
+                            <button class="btn btn-primary" id="cyclesShare">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M10 12V2M14 12V2M6 12h12"></path>
+                                </svg>
+                                SHARE SNAPSHOT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section compatibility" id="culture" aria-labelledby="cultureTitle">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">03</span>
+                    <h2 id="cultureTitle" class="section-title">
+                        <span class="gradient-text">VOICE</span> CHECK
+                    </h2>
+                    <p class="section-desc">Two voices. One mystical algorithm. Ancient-sounding, modernly calculated.</p>
+                </header>
+                <form class="compat-workspace" id="compatForm">
+                    <div class="compat-person">
+                        <label>PERSON A</label>
+                        <input type="text" id="compatName1" placeholder="Name" maxlength="30">
+                        <button type="button" class="compat-mic" id="compatMic1" aria-label="Record Person A">
+                            <span class="compat-mic-icon">●</span>
+                            <span class="compat-mic-label">RECORD VOICE</span>
+                        </button>
+                        <textarea id="compatSpeech1" class="compat-speech" rows="3" aria-label="Person A transcript"></textarea>
+                        <audio id="compatAudio1" class="compat-audio" controls hidden></audio>
+                        <select id="compatGender1" aria-label="Gender Person A">
+                            <option value="not-selected">Gender (optional)</option>
+                            <option value="woman">Woman</option>
+                            <option value="man">Man</option>
+                            <option value="nonbinary">Non-binary</option>
+                            <option value="diverse">Diverse</option>
+                        </select>
+                    </div>
+                    <div class="compat-person">
+                        <label>PERSON B</label>
+                        <input type="text" id="compatName2" placeholder="Name" maxlength="30">
+                        <button type="button" class="compat-mic" id="compatMic2" aria-label="Record Person B">
+                            <span class="compat-mic-icon">●</span>
+                            <span class="compat-mic-label">RECORD VOICE</span>
+                        </button>
+                        <textarea id="compatSpeech2" class="compat-speech" rows="3" aria-label="Person B transcript"></textarea>
+                        <audio id="compatAudio2" class="compat-audio" controls hidden></audio>
+                        <select id="compatGender2" aria-label="Gender Person B">
+                            <option value="not-selected">Gender (optional)</option>
+                            <option value="woman">Woman</option>
+                            <option value="man">Man</option>
+                            <option value="nonbinary">Non-binary</option>
+                            <option value="diverse">Diverse</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary compat-submit">CALCULATE COMPATIBILITY</button>
+                </form>
+                <p class="voice-recording-tip">For the fairest reading, both people should say the same sentence at a similar pace and for roughly the same length.</p>
+                <div class="compat-result" id="compatResult" hidden>
+                    <div class="compat-score-ring" id="compatScoreRing">
+                        <span id="compatScore">--%</span>
+                        <small>COMPATIBILITY</small>
+                    </div>
+                    <div class="compat-breakdown" id="compatBreakdown"></div>
+                    <div class="voice-chart-wrap" id="voiceChartWrap" hidden>
+                        <div class="voice-chart-legend">
+                            <span><i class="voice-dot voice-dot-a"></i>PERSON A</span>
+                            <span><i class="voice-dot voice-dot-b"></i>PERSON B</span>
+                        </div>
+                        <canvas id="voiceChart" class="voice-chart" aria-label="Comparison of both recorded voice energy curves"></canvas>
+                    </div>
+                    <p class="compat-disclaimer">A mathematical comparison of both voice profiles, not a psychological or medical judgment. Gender selections are not weighted.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section squad" id="squad" aria-labelledby="squadTitle">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">04</span>
+                    <h2 id="squadTitle" class="section-title">
+                        MEET THE <span class="gradient-text">SQUAD</span>
+                    </h2>
+                    <p class="section-desc">The builders behind the vibes</p>
+                </header>
+                <div class="squad-grid" id="squadGrid"></div>
+                <div class="squad-cta" data-reveal>
+                    <p>Wanna run with us?</p>
+                    <button class="btn btn-primary btn-large">JOIN THE SQUAD</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+            <div class="container">
+                <div class="newsletter-card" data-reveal>
+                    <div class="newsletter-content">
+                        <span class="newsletter-tag">WEEKLY DROP</span>
+                        <h2 id="newsletterTitle">DON'T MISS THE NEXT DROP</h2>
+                        <p>Early access to experiments, exclusive drops, and the week's best vibes. No spam. Just bops.</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" placeholder="your@email.com" required aria-label="Email address">
+                            <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+                        </div>
+                        <p class="form-note">Join 50,000+ vibe curators. Unsubscribe anytime.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer class="shell">
-      <a class="brand" href="#"
-        >✳ two lives <span class="brand-small">ONE SKY</span></a
-      >
-      <p>Ein kleines Universum für große Verbindungen.</p>
-      <span>Nur zur Unterhaltung · Mit Sternenstaub gemacht</span>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-text">Vibe<span class="logo-accent">Check</span></span>
+                        <span class="logo-tag">β</span>
+                    </a>
+                    <p>Built different. For the generation that builds different.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.442.74-.69 1.105a18.27 18.27 0 0 0-5.482 0c-.248-.364-.48-.73-.69-1.105a.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.061.061 0 0 0-.031.027c-.533 1.15-.83 2.438-.963 3.765a.068.068 0 0 0 .003.063.061.061 0 0 0 .023.01c.265.125.565.186.85.186.326 0 .62-.072.897-.208l1.406-1.433c.328-.322.782-.42 1.152-.307.376.112.73.282 1.06.5a12.66 12.66 0 0 1 1.787 1.293.061.061 0 0 0 .066.014c1.212-.085 2.418-.136 3.618-.136 1.176 0 2.357.047 3.526.121a.061.061 0 0 0 .061-.042 15.286 15.286 0 0 0 1.175-2.167c.12-.52.124-1.055.066-1.576a.057.057 0 0 0-.028-.045zm-2.956 9.531c-.931.965-2.448 1.472-3.96 1.472-1.507 0-3.014-.512-3.951-1.491a5.175 5.175 0 0 1-.632-2.591c0-.357.123-.705.339-.963.094-.109.22-.196.37-.259l.168-.07c.32-.128.584-.38.727-.717a.061.061 0 0 0-.016-.086.051.051 0 0 0-.05-.013c-.533-.079-1.04-.16-1.516-.245a.07.07 0 0 1-.032-.115c.097-.51.248-1.03.445-1.56.173-.457.394-.907.654-1.342a.066.066 0 0 1 .089-.007c.13.043.26.088.388.135.564.207 1.123.43 1.678.661a.058.058 0 0 0 .071-.004c.065-.027.126-.056.183-.087a13.244 13.244 0 0 1 2.362-1.307.057.057 0 0 1 .07.026l1.347 1.214c.176.157.27.397.27.652 0 .38-.157.732-.417.994a.064.064 0 0 0-.021.068c.027.137.13.272.28.37.35.22.748.398 1.157.523.384.117.776.197 1.17.235a.06.06 0 0 0 .062-.043c.05-.176.087-.355.106-.536a.06.06 0 0 0-.017-.064 17.46 17.46 0 0 0-.24-1.696.061.061 0 0 0-.06-.042c-1.733-.123-3.42-.275-5.031-.417a.067.067 0 0 0-.07.02l-1.29 1.165a.061.061 0 0 0 .003.088c.267.257.468.587.592.95.144.424.213.854.213 1.288 0 .743-.164 1.473-.475 2.167-.31.692-.736 1.364-1.268 1.997a.06.06 0 0 0-.004.079c.024.04.072.07.115.07.148 0 .296-.023.44-.068.536-.17.98-.47 1.308-.88.327-.41.557-.88.67-1.374.113-.485.14-.97.14-1.454 0-.467-.033-.932-.1-1.39-.07-.48-.19-.946-.36-1.384a.06.06 0 0 0-.04-.065 20.28 20.28 0 0 1-.763-.977.06.06 0 0 0-.05-.03c-.274-.056-.54-.13-.794-.22-.25-.09-.49-.19-.72-.307a.062.062 0 0 0-.038-.008c-.218.004-.432.035-.638.094a.054.054 0 0 0-.022.052c-.024.253-.07.51-.144.762-.065.213-.105.425-.122.636a.057.057 0 0 0 .01.062c.07.181.208.344.39.478a.058.058 0 0 0 .07-.006l.044-.025c.608-.44 1.107-.84 1.474-1.22.32-.33.547-.71.666-1.123a.057.057 0 0 0-.009-.066.06.06 0 0 0-.05-.027c-.565-.12-1.13-.21-1.69-.259a.057.057 0 0 0-.058.019l-1.418 1.248a.061.061 0 0 1-.089-.007c-.265-.2-.47-.447-.598-.714-.126-.26-.19-.53-.19-.807 0-.714.189-1.406.538-2.056.33-.61.77-1.178 1.308-1.686.508-.48 1.095-.884 1.72-1.174a.061.061 0 0 1 .054-.007.063.063 0 0 1 .036.077c.175.222.3.464.37.722.03.112.044.225.044.338 0 .757-.12 1.498-.341 2.207-.233.75-.556 1.475-.957 2.155-.415.7-.908 1.36-1.47 1.961a.062.062 0 0 0 .013.086c.14.066.296.097.445.097.53 0 1.035-.12 1.498-.334a.06.06 0 0 0 .02-.065zM8.95 15.286c-.814 0-1.475-.66-1.475-1.474 0-.813.66-1.474 1.475-1.474.814 0 1.474.66 1.474 1.474 0 .814-.66 1.474-1.474 1.474zm6.1 0c-.814 0-1.474-.66-1.474-1.474 0-.813.66-1.474 1.474-1.474.815 0 1.475.66 1.475 1.474 0 .814-.66 1.474-1.475 1.474z"/></svg></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" class="social-link" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg></a>
+                        <a href="#" class="social-link" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.545,2.991c-4.957,0-8.943,4.038-8.943,8.995c0,4.958,3.986,8.995,8.943,8.995c3.221,0,5.99-1.617,7.539-4.079c0.168-0.265,0.246-0.597,0.199-0.917c-0.176-1.139-0.841-2.167-1.826-2.825c-0.538-0.359-1.202-0.236-1.66,0.304c-1.773,2.091-4.801,3.456-8.165,3.456c-4.718,0-8.543-3.86-8.543-8.621c0-4.757,3.825-8.622,8.543-8.622c2.862,0,5.338,1.253,7.017,3.168c0.185,0.21,0.462,0.295,0.697,0.182c0.237-0.122,0.387-0.404,0.352-0.666C19.019,4.71,16.28,2.991,12.545,2.991 M15.286,15.992c-0.594,0-1.077-0.485-1.077-1.081c0-0.596,0.483-1.08,1.077-1.08s1.077,0.484,1.077,1.08C16.363,15.507,15.88,15.992,15.286,15.992 M18.546,7.558c0,0.596-0.483,1.08-1.078,1.08s-1.077-0.484-1.077-1.08c0-0.597,0.483-1.081,1.077-1.081S18.546,6.961,18.546,7.558"/></svg></a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <div class="footer-col">
+                        <h4>EXPERIENCE</h4>
+                        <ul>
+                            <li><a href="#experience">3D Audio Visualizer</a></li>
+                            <li><a href="#experience">Mood Board Generator</a></li>
+                            <li><a href="#experience">Vibe Matchmaking</a></li>
+                            <li><a href="#cycles">Life Cycles</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>COMMUNITY</h4>
+                        <ul>
+                            <li><a href="#squad">Meet the Squad</a></li>
+                            <li><a href="#">Discord Server</a></li>
+                            <li><a href="#">GitHub Org</a></li>
+                            <li><a href="#">Contribute</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>LEGAL</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 VibeCheck. Built with <span class="heart" aria-label="love">♥</span> by Gen Z, for Gen Z.</p>
+                <p class="footer-note">No cap. All vibes. <span class="glitch" data-text="DIFFERENT">DIFFERENT</span>.</p>
+            </div>
+        </div>
     </footer>
-  </body>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#cycles" class="mobile-nav-link">Life Cycles</a>
+            <a href="#culture" class="mobile-nav-link">Voice Check</a>
+            <a href="#squad" class="mobile-nav-link">Squad</a>
+            <a href="#newsletter" class="mobile-nav-link">Subscribe</a>
+        </nav>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
 </html>
